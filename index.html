@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styling Oracle - Bilingual</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --rosa-viejo: #D9A5B3;
+            --rosa-claro: rgba(238, 215, 221, 0.4);
+            --rojo-vintage: #8A333A;
+            --texto-oscuro: #4A3A3B;
+            --fondo-contenedor: rgba(250, 238, 237, 0.5); 
+            --borde: rgba(138, 51, 58, 0.2);
+            --blanco-transparente: rgba(255, 255, 255, 0.7);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --rosa-viejo: #C28293;
+                --rosa-claro: rgba(194, 130, 147, 0.15);
+                --rojo-vintage: #E58C96; 
+                --texto-oscuro: #F4EFEA;
+                --fondo-contenedor: rgba(30, 30, 30, 0.4); 
+                --borde: rgba(229, 140, 150, 0.3);
+                --blanco-transparente: rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        body {
+            background-color: transparent;
+            color: var(--texto-oscuro);
+            font-family: 'Karla', sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .oracle-container {
+            background: var(--fondo-contenedor);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* TOGGLE DE IDIOMA */
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--rosa-viejo);
+        }
+
+        .lang-toggle span {
+            padding: 2px 5px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .lang-toggle span.active {
+            background: var(--rojo-vintage);
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--rojo-vintage);
+            text-align: center;
+            font-size: 24px;
+            margin: 0 0 5px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: var(--rosa-viejo);
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .magic-input-container { margin-bottom: 20px; }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--blanco-transparente);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            font-family: 'Karla', sans-serif;
+            font-size: 15px;
+            color: var(--texto-oscuro);
+            outline: none;
+            resize: none;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--rojo-vintage);
+            background: rgba(255,255,255,0.9);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            textarea:focus { background: rgba(0,0,0,0.8); }
+        }
+
+        .btn {
+            width: 100%;
+            background-color: var(--rojo-vintage);
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .analyzing {
+            display: none; text-align: center; margin-top: 20px;
+            font-style: italic; color: var(--rosa-viejo); font-size: 14px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0.5; } }
+
+        .result-card {
+            margin-top: 20px; background: var(--rosa-claro); border: 1px solid var(--rosa-viejo);
+            border-radius: 10px; padding: 20px; display: none; opacity: 0;
+            transform: translateY(15px); transition: all 0.6s;
+        }
+
+        .result-card.show { display: block; opacity: 1; transform: translateY(0); }
+
+        .detected-tags {
+            display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+            margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--rosa-viejo);
+        }
+
+        .tag {
+            background: var(--fondo-contenedor); border: 1px solid var(--rojo-vintage);
+            color: var(--rojo-vintage); padding: 4px 10px; border-radius: 20px;
+            font-size: 11px; font-weight: 600; text-transform: uppercase;
+        }
+
+        .match-item { margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
+        .match-icon { margin-right: 8px; }
+        .tip-nix {
+            margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--borde);
+            font-style: italic; font-size: 13px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="oracle-container">
+        <!-- Selector de Idioma -->
+        <div class="lang-toggle">
+            <span id="lang-es" class="active" onclick="setLang('es')">ES</span> | 
+            <span id="lang-en" onclick="setLang('en')">EN</span>
+        </div>
+
+        <h1 id="ui-title">Oráculo de Estilo</h1>
+        <div id="ui-subtitle" class="subtitle">Describí tu outfit y Nix hará el resto</div>
+
+        <div class="magic-input-container">
+            <textarea id="outfitText" rows="3" placeholder="Ej: Llevo un top rosa con pantalones azules..."></textarea>
+        </div>
+
+        <button id="ui-btn" class="btn" onclick="analizarTexto()">🔮 Leer mi Outfit</button>
+        
+        <div id="loading" class="analyzing">✨ Identificando texturas y colores...</div>
+
+        <div id="resultCard" class="result-card">
+            <div id="detectedTags" class="detected-tags"></div>
+            <div id="matchContent"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'es';
+
+        // Textos de la Interfaz
+        const uiTexts = {
+            es: {
+                title: "Oráculo de Estilo",
+                subtitle: "Describí tu outfit y Nix hará el resto",
+                placeholder: "Ej: Llevo un top rosa con pantalones azules...",
+                btn: "🔮 Leer mi Outfit",
+                loading: "✨ Identificando texturas y colores...",
+                alert: "Nix necesita leer algo para hacer magia... ¡Escribí tu outfit!",
+                eyes: "Ojos", face: "Rostro", lips: "Labios", nixTip: "La sabiduría de Nix"
+            },
+            en: {
+                title: "Styling Oracle",
+                subtitle: "Describe your outfit and let Nix do the magic",
+                placeholder: "e.g. I'm wearing a pink top with blue cargo pants...",
+                btn: "🔮 Read my Outfit",
+                loading: "✨ Identifying textures and colors...",
+                alert: "Nix needs to read something to cast a spell... Write your outfit!",
+                eyes: "Eyes", face: "Face", lips: "Lips", nixTip: "Nix's Wisdom"
+            }
+        };
+
+        // Diccionario Bilingüe (Entiende ES y EN al mismo tiempo)
+        const dictionary = {
+            colors: {
+                'rosa': ['rosa', 'fucsia', 'magenta', 'pastel', 'rosado', 'pink', 'fuchsia', 'rose'],
+                'azul': ['azul', 'celeste', 'jean', 'denim', 'marino', 'blue', 'navy', 'cyan'],
+                'rojo': ['rojo', 'vino', 'bordo', 'cereza', 'red', 'burgundy', 'wine', 'cherry'],
+                'verde': ['verde', 'esmeralda', 'oliva', 'militar', 'green', 'emerald', 'olive'],
+                'neutroClaro': ['blanco', 'beige', 'crema', 'crudo', 'nude', 'white', 'cream'],
+                'neutroOscuro': ['negro', 'gris', 'oscuro', 'carbon', 'black', 'grey', 'gray', 'dark'],
+                'metalico': ['dorado', 'plateado', 'brillos', 'lentejuelas', 'gold', 'silver', 'metallic', 'sequins']
+            },
+            styles: {
+                'casual': ['cargo', 'zapatillas', 'jogger', 'remera', 'casual', 'sneakers', 't-shirt'],
+                'noche': ['vestido', 'corset', 'noche', 'fiesta', 'seda', 'dress', 'night', 'party', 'silk']
+            }
+        };
+
+        // Respuestas en ambos idiomas
+        const responses = {
+            es: {
+                default: {
+                    ojos: "Sombras neutras y máscara de pestañas.",
+                    rostro: "Piel luminosa y rubor sutil.",
+                    labios: "Gloss hidratante o tono nude.",
+                    tip: "Tu outfit habla por sí solo, mantené un maquillaje balanceado."
+                },
+                rosa_azul: {
+                    ojos: "Delineado fino o sombras champagne muy suaves para no recargar.",
+                    rostro: "Rubor rosado bebé, colocado alto en los pómulos para conectar con el top.",
+                    labios: "Gloss rosado o tinta de labios esfumada.",
+                    tip: "Al tener contraste (Rosa/Azul), unificamos el rostro tirando hacia el rosa del top que está más cerca de tu cara."
+                },
+                rojo: {
+                    ojos: "Ojos muy limpios, solo máscara o un delineado cat-eye clásico.",
+                    rostro: "Contorno suave, nada de rubor exagerado.",
+                    labios: "Rojo a tono con la prenda, o un labial nude mate.",
+                    tip: "El rojo es protagonista. La regla es: labios rojos + ojos simples, o labios nude + todo simple."
+                },
+                azul: {
+                    ojos: "Tonos tierra, cobre o naranjas suaves. ¡Harán resaltar el azul!",
+                    rostro: "Rubor durazno cálido.",
+                    labios: "Labial terracota o marrón cálido.",
+                    tip: "Regla de complementarios: los cobres y tierras se potencian increíblemente con la ropa azul o denim."
+                },
+                verde: {
+                    ojos: "Dorado, verde oliva difuminado o marrones cálidos.",
+                    rostro: "Bronzer marcado para un efecto 'sunkissed'.",
+                    labios: "Marrón brillante o terracota.",
+                    tip: "El verde ama los tonos tierra y dorados. Te dará una vibra muy cálida."
+                },
+                rosa: {
+                    ojos: "Sombra malva o delineado marrón suave.",
+                    rostro: "Rubor rosa a juego con el outfit.",
+                    labios: "Labial nude rosado.",
+                    tip: "Look monocromático. Usar la misma familia de colores de tu ropa en el rostro grita 'Elegancia'."
+                },
+                metalico: {
+                    ojos: "Smokey eye profundo O sombra ultra brillante.",
+                    rostro: "Piel mate para balancear el brillo del outfit.",
+                    labios: "Nude neutro.",
+                    tip: "Tenés brillos en la ropa, así que creamos un solo punto focal en el rostro para no competir."
+                }
+            },
+            en: {
+                default: {
+                    ojos: "Neutral eyeshadows and mascara.",
+                    rostro: "Glowing skin and subtle blush.",
+                    labios: "Hydrating gloss or a nude shade.",
+                    tip: "Your outfit speaks for itself, keep your makeup balanced."
+                },
+                rosa_azul: {
+                    ojos: "Thin eyeliner or very soft champagne shadows to avoid overdoing it.",
+                    rostro: "Baby pink blush, placed high on the cheekbones to match the top.",
+                    labios: "Pink gloss or smudged lip tint.",
+                    tip: "Since we have a color contrast (Pink/Blue), we harmonize the face leaning towards the pink top that is closer to your face."
+                },
+                rojo: {
+                    ojos: "Very clean eyes, just mascara or a classic cat-eye liner.",
+                    rostro: "Soft contour, no exaggerated blush.",
+                    labios: "Matching red lip, or a completely matte nude lipstick.",
+                    tip: "Red is the main character. The rule: red lips + simple eyes, or nude lips + simple everything."
+                },
+                azul: {
+                    ojos: "Earth tones, copper, or soft oranges. They will make the blue pop!",
+                    rostro: "Warm peach blush.",
+                    labios: "Terracotta or warm brown lipstick.",
+                    tip: "Complementary rule: coppers and earth tones look incredible with blue or denim clothes."
+                },
+                verde: {
+                    ojos: "Gold, blended olive green, or warm browns.",
+                    rostro: "Strong bronzer for a 'sunkissed' effect.",
+                    labios: "Glossy brown or terracotta.",
+                    tip: "Green loves earth tones and golds. It gives a very warm, organic vibe."
+                },
+                rosa: {
+                    ojos: "Mauve shadow or soft brown liner.",
+                    rostro: "Matching pink blush.",
+                    labios: "Pinkish nude lipstick.",
+                    tip: "Monochromatic look. Wearing the same color family as your clothes on your face screams 'Elegance'."
+                },
+                metalico: {
+                    ojos: "Deep smokey eye OR ultra-shimmery shadow.",
+                    rostro: "Matte skin to balance the outfit's shine.",
+                    labios: "Neutral nude.",
+                    tip: "You have glitter on your clothes, so we create a single focal point on the face to avoid competing."
+                }
+            }
+        };
+
+        function setLang(lang) {
+            currentLang = lang;
+            document.getElementById('lang-es').classList.toggle('active', lang === 'es');
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            
+            // Actualizar UI
+            document.getElementById('ui-title').innerText = uiTexts[lang].title;
+            document.getElementById('ui-subtitle').innerText = uiTexts[lang].subtitle;
+            document.getElementById('outfitText').placeholder = uiTexts[lang].placeholder;
+            document.getElementById('ui-btn').innerText = uiTexts[lang].btn;
+            document.getElementById('loading').innerText = uiTexts[lang].loading;
+            
+            // Limpiar resultados al cambiar idioma
+            document.getElementById('resultCard').classList.remove('show');
+        }
+
+        function analizarTexto() {
+            const input = document.getElementById('outfitText').value.toLowerCase();
+            const btn = document.getElementById('ui-btn');
+            const loading = document.getElementById('loading');
+            const resultCard = document.getElementById('resultCard');
+
+            if (input.trim() === "") {
+                alert(uiTexts[currentLang].alert);
+                return;
+            }
+
+            resultCard.classList.remove('show');
+            btn.style.display = 'none';
+            loading.style.display = 'block';
+
+            setTimeout(() => {
+                procesarMatch(input);
+                loading.style.display = 'none';
+                btn.style.display = 'block';
+                resultCard.classList.add('show');
+            }, 1500);
+        }
+
+        function procesarMatch(texto) {
+            let coloresEncontrados = [];
+            let estiloEncontrado = "neutro";
+
+            // Buscar en el diccionario (que lee EN y ES a la vez)
+            for (const [colorFamily, keywords] of Object.entries(dictionary.colors)) {
+                if (keywords.some(word => texto.includes(word))) {
+                    coloresEncontrados.push(colorFamily);
+                }
+            }
+            for (const [styleFamily, keywords] of Object.entries(dictionary.styles)) {
+                if (keywords.some(word => texto.includes(word))) {
+                    estiloEncontrado = styleFamily;
+                }
+            }
+
+            generarRespuesta(coloresEncontrados, estiloEncontrado);
+        }
+
+        function generarRespuesta(colores, estilo) {
+            let db = responses[currentLang];
+            let ans = db.default;
+
+            if (colores.length === 0) colores.push('neutroOscuro');
+            
+            // Lógica
+            if (colores.includes('rosa') && colores.includes('azul')) ans = db.rosa_azul;
+            else if (colores.includes('rojo') || colores.includes('vino')) ans = db.rojo;
+            else if (colores.includes('azul')) ans = db.azul;
+            else if (colores.includes('verde')) ans = db.verde;
+            else if (colores.includes('rosa')) ans = db.rosa;
+            else if (colores.includes('metalico')) ans = db.metalico;
+
+            // Etiquetas visuales dinámicas según el idioma
+            let tagsHtml = '';
+            colores.forEach(c => {
+                let tagName = c.toUpperCase();
+                if(currentLang === 'en') {
+                    tagName = tagName.replace('ROSA', 'PINK').replace('AZUL', 'BLUE').replace('ROJO', 'RED')
+                                     .replace('VERDE', 'GREEN').replace('NEUTROCLARO', 'LIGHT NEUTRALS')
+                                     .replace('NEUTROOSCURO', 'DARK NEUTRALS').replace('METALICO', 'METALLIC');
+                } else {
+                    tagName = tagName.replace('NEUTROCLARO', 'CLAROS').replace('NEUTROOSCURO', 'OSCUROS');
+                }
+                tagsHtml += `<span class="tag">🎨 ${tagName}</span>`;
+            });
+
+            if (estilo === 'casual') tagsHtml += `<span class="tag">👟 STREET/CASUAL</span>`;
+            if (estilo === 'noche') tagsHtml += `<span class="tag">🥂 ${currentLang === 'en' ? 'NIGHT OUT' : 'NOCHE/ELEGANTE'}</span>`;
+
+            // Renderizar con los títulos en el idioma correcto
+            const t = uiTexts[currentLang];
+            
+            document.getElementById('detectedTags').innerHTML = tagsHtml;
+            document.getElementById('matchContent').innerHTML = `
+                <div class="match-item"><span class="match-icon">👁️</span> <b>${t.eyes}:</b> ${ans.ojos}</div>
+                <div class="match-item"><span class="match-icon">😚</span> <b>${t.face}:</b> ${ans.rostro}</div>
+                <div class="match-item"><span class="match-icon">👄</span> <b>${t.lips}:</b> ${ans.labios}</div>
+                <div class="tip-nix"><b>🌙 ${t.nixTip}:</b> ${ans.tip}</div>
+            `;
+        }
+    </script>
+</body>
+</html
