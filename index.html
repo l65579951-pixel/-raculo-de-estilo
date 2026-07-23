@@ -1,434 +1,1115 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Styling Oracle - Bilingual</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Styling Oracle - Professional AI Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --rosa-viejo: #D9A5B3;
-            --rosa-claro: rgba(238, 215, 221, 0.4);
-            --rojo-vintage: #8A333A;
-            --texto-oscuro: #4A3A3B;
-            --fondo-contenedor: rgba(250, 238, 237, 0.5); 
-            --borde: rgba(138, 51, 58, 0.2);
-            --blanco-transparente: rgba(255, 255, 255, 0.7);
+            --bg-body: #FFFFFF;
+            --rosa-viejo: #D4A5A5;
+            --borgoña: #6B4C5C;
+            --rosa-suave: #E8D5D8;
+            --texto-oscuro: #4A4A4A;
+            --fondo-contenedor: rgba(255, 255, 255, 0.95);
+            --borde: rgba(180, 120, 135, 0.3);
+            --blanco-transp: rgba(255, 255, 255, 0.9);
+            --rosa-pálido: #F5EFEF;
         }
 
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --rosa-viejo: #C28293;
-                --rosa-claro: rgba(194, 130, 147, 0.15);
-                --rojo-vintage: #E58C96; 
-                --texto-oscuro: #F4EFEA;
-                --fondo-contenedor: rgba(30, 30, 30, 0.4); 
-                --borde: rgba(229, 140, 150, 0.3);
-                --blanco-transparente: rgba(0, 0, 0, 0.5);
-            }
-        }
+        * { box-sizing: border-box; }
 
         body {
-            background-color: transparent;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9F5F7 100%);
             color: var(--texto-oscuro);
-            font-family: 'Karla', sans-serif;
+            font-family: 'Lora', serif;
             margin: 0;
             padding: 15px;
             display: flex;
             justify-content: center;
+            align-items: center;
+            min-height: 100vh;
         }
 
         .oracle-container {
             background: var(--fondo-contenedor);
             backdrop-filter: blur(12px);
-            border: 1px solid var(--borde);
-            border-radius: 12px;
-            padding: 25px;
-            max-width: 400px;
+            border: 2px solid var(--borde);
+            border-radius: 20px;
+            padding: 40px 35px;
+            max-width: 850px;
             width: 100%;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-            box-sizing: border-box;
+            box-shadow: 0 10px 40px rgba(180, 120, 135, 0.15), 0 0 30px rgba(212, 165, 165, 0.1);
             position: relative;
         }
 
-        /* TOGGLE DE IDIOMA */
         .lang-toggle {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 25px;
+            right: 25px;
             display: flex;
-            gap: 5px;
-            font-size: 11px;
+            gap: 8px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
-            color: var(--rosa-viejo);
+            color: var(--borgoña);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.5px;
         }
 
         .lang-toggle span {
-            padding: 2px 5px;
-            border-radius: 4px;
+            padding: 5px 10px;
+            border-radius: 8px;
             transition: 0.3s;
+            cursor: pointer;
+            border: 1px solid transparent;
         }
 
         .lang-toggle span.active {
-            background: var(--rojo-vintage);
-            color: white;
+            background: var(--rosa-viejo);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(212, 165, 165, 0.4);
+            border: 1px solid var(--borgoña);
         }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            color: var(--rojo-vintage);
+            color: var(--borgoña);
             text-align: center;
-            font-size: 24px;
-            margin: 0 0 5px 0;
+            font-size: 32px;
+            margin: 0 0 8px 0;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
         }
 
         .subtitle {
             text-align: center;
             font-style: italic;
             color: var(--rosa-viejo);
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             font-size: 14px;
+            letter-spacing: 0.5px;
         }
-
-        .magic-input-container { margin-bottom: 20px; }
 
         textarea {
             width: 100%;
-            padding: 15px;
-            background: var(--blanco-transparente);
-            border: 1px solid var(--borde);
-            border-radius: 10px;
-            font-family: 'Karla', sans-serif;
-            font-size: 15px;
+            padding: 16px;
+            background: var(--rosa-pálido);
+            border: 2px solid var(--rosa-suave);
+            border-radius: 12px;
+            font-family: 'Lora', serif;
+            font-size: 14px;
             color: var(--texto-oscuro);
             outline: none;
             resize: none;
-            box-sizing: border-box;
             transition: all 0.3s;
+            margin-bottom: 16px;
         }
 
         textarea:focus {
-            border-color: var(--rojo-vintage);
-            background: rgba(255,255,255,0.9);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            textarea:focus { background: rgba(0,0,0,0.8); }
+            border-color: var(--rosa-viejo);
+            box-shadow: 0 0 15px rgba(212, 165, 165, 0.3);
+            background: #FFFFFF;
         }
 
         .btn {
             width: 100%;
-            background-color: var(--rojo-vintage);
+            background: linear-gradient(135deg, var(--rosa-viejo) 0%, var(--borgoña) 100%);
             color: #fff;
             border: none;
-            padding: 15px;
-            border-radius: 30px;
+            padding: 14px;
+            border-radius: 10px;
             font-family: 'Playfair Display', serif;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
+            letter-spacing: 1px;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(180, 120, 135, 0.25);
         }
 
-        .btn:hover { transform: translateY(-2px); }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 165, 165, 0.4);
+        }
 
         .analyzing {
-            display: none; text-align: center; margin-top: 20px;
-            font-style: italic; color: var(--rosa-viejo); font-size: 14px;
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--rosa-viejo);
+            font-size: 14px;
             animation: pulse 1.5s infinite;
         }
 
-        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; transform: scale(1.02); } 100% { opacity: 0.5; } }
-
-        .result-card {
-            margin-top: 20px; background: var(--rosa-claro); border: 1px solid var(--rosa-viejo);
-            border-radius: 10px; padding: 20px; display: none; opacity: 0;
-            transform: translateY(15px); transition: all 0.6s;
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; transform: scale(1.02); }
+            100% { opacity: 0.5; }
         }
 
-        .result-card.show { display: block; opacity: 1; transform: translateY(0); }
+        .result-card {
+            margin-top: 25px;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
+            border: 2px solid var(--rosa-suave);
+            border-radius: 15px;
+            padding: 25px;
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.6s;
+            box-shadow: inset 0 0 20px rgba(212, 165, 165, 0.1);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
 
-        .detected-tags {
-            display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-            margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--rosa-viejo);
+        .result-card.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--borgoña);
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 25px;
+            margin-bottom: 14px;
+            letter-spacing: 1.5px;
+            border-bottom: 2px solid var(--rosa-suave);
+            padding-bottom: 10px;
         }
 
         .tag {
-            background: var(--fondo-contenedor); border: 1px solid var(--rojo-vintage);
-            color: var(--rojo-vintage); padding: 4px 10px; border-radius: 20px;
-            font-size: 11px; font-weight: 600; text-transform: uppercase;
+            background: linear-gradient(135deg, var(--rosa-suave) 0%, #F0E5E8 100%);
+            border: 1px solid var(--rosa-viejo);
+            color: var(--borgoña);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Playfair Display', serif;
+            display: inline-block;
+            margin: 4px;
+            box-shadow: 0 2px 8px rgba(212, 165, 165, 0.15);
         }
 
-        .match-item { margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
-        .match-icon { margin-right: 8px; }
-        .tip-nix {
-            margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--borde);
-            font-style: italic; font-size: 13px; text-align: center;
+        .style-score-detailed {
+            margin-bottom: 18px;
+            padding: 16px;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
+            border-left: 4px solid var(--rosa-viejo);
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(212, 165, 165, 0.1);
+        }
+
+        .style-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .style-name {
+            font-weight: 700;
+            color: var(--borgoña);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .style-percentage {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--rosa-viejo);
+        }
+
+        .style-bar {
+            width: 100%;
+            background: var(--rosa-suave);
+            border-radius: 8px;
+            height: 24px;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+            margin-bottom: 12px;
+        }
+
+        .style-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rosa-viejo), var(--borgoña));
+            transition: width 0.6s ease;
+        }
+
+        .style-breakdown {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--texto-oscuro);
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            padding: 4px 8px;
+            background: rgba(212, 165, 165, 0.08);
+            border-radius: 4px;
+        }
+
+        .breakdown-label {
+            color: var(--borgoña);
+            font-weight: 500;
+        }
+
+        .breakdown-points {
+            color: var(--rosa-viejo);
+            font-weight: 600;
+        }
+
+        .narrative-box {
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
+            border: 2px solid var(--rosa-suave);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 16px 0;
+            font-size: 13px;
+            line-height: 2;
+            color: var(--texto-oscuro);
+            font-style: italic;
+            box-shadow: 0 4px 12px rgba(212, 165, 165, 0.1);
+        }
+
+        .makeup-section {
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
+            border: 2px solid var(--rosa-suave);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(212, 165, 165, 0.1);
+        }
+
+        .makeup-item {
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--rosa-suave);
+        }
+
+        .makeup-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .makeup-category {
+            font-weight: 700;
+            color: var(--borgoña);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .makeup-content {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--texto-oscuro);
+        }
+
+        .makeup-reason {
+            font-size: 12px;
+            color: var(--rosa-viejo);
+            margin-top: 6px;
+            font-style: italic;
+            border-left: 3px solid var(--rosa-viejo);
+            padding-left: 10px;
+        }
+
+        .verdict-box {
+            background: linear-gradient(135deg, rgba(212, 165, 165, 0.1) 0%, rgba(212, 165, 165, 0.05) 100%);
+            border-left: 4px solid var(--rosa-viejo);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--texto-oscuro);
+        }
+
+        .final-score-box {
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
+            border: 2px solid var(--rosa-suave);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(212, 165, 165, 0.1);
+        }
+
+        .final-score-title {
+            font-family: 'Playfair Display', serif;
+            color: var(--borgoña);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            letter-spacing: 1.5px;
+        }
+
+        .score-metric {
+            margin-bottom: 14px;
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .metric-label {
+            color: var(--texto-oscuro);
+        }
+
+        .metric-value {
+            color: var(--rosa-viejo);
+            font-weight: 700;
+        }
+
+        .metric-bar {
+            width: 100%;
+            background: var(--rosa-suave);
+            border-radius: 6px;
+            height: 20px;
+            overflow: hidden;
+            border: 1px solid var(--borde);
+        }
+
+        .metric-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--rosa-viejo), var(--borgoña));
+            transition: width 0.6s ease;
+        }
+
+        .analysis-block {
+            margin-bottom: 18px;
+            padding: 14px;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
+            border-left: 4px solid var(--rosa-viejo);
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--texto-oscuro);
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(212, 165, 165, 0.1);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--rosa-viejo);
+            border-radius: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--borgoña);
         }
     </style>
 </head>
 <body>
 
     <div class="oracle-container">
-        <!-- Selector de Idioma -->
         <div class="lang-toggle">
-            <span id="lang-es" class="active" onclick="setLang('es')">ES</span> | 
-            <span id="lang-en" onclick="setLang('en')">EN</span>
+            <span id="lang-es" onclick="setLang('es')">ES</span> | 
+            <span id="lang-en" class="active" onclick="setLang('en')">EN</span>
         </div>
 
-        <h1 id="ui-title">Oráculo de Estilo</h1>
-        <div id="ui-subtitle" class="subtitle">Describí tu outfit y Nix hará el resto</div>
+        <h1 id="ui-title">✨ Style Oracle ✨</h1>
+        <div id="ui-subtitle" class="subtitle">Describe your outfit and discover the secrets of perfect styling</div>
 
-        <div class="magic-input-container">
-            <textarea id="outfitText" rows="3" placeholder="Ej: Llevo un top rosa con pantalones azules..."></textarea>
-        </div>
+        <textarea id="outfitText" rows="4" placeholder="E.g.: I'm wearing a black velvet corset with a gray pleated skirt, tall leather boots, a silver necklace and an oversized blazer..."></textarea>
 
-        <button id="ui-btn" class="btn" onclick="analizarTexto()">🔮 Leer mi Outfit</button>
+        <button id="ui-btn" class="btn" onclick="analizarTexto()">🔮 Invoke Oracle</button>
         
-        <div id="loading" class="analyzing">✨ Identificando texturas y colores...</div>
+        <div id="loading" class="analyzing">✨ Deciphering the secrets of your style...</div>
 
         <div id="resultCard" class="result-card">
-            <div id="detectedTags" class="detected-tags"></div>
-            <div id="matchContent"></div>
+            <div id="analysisContent"></div>
         </div>
     </div>
 
     <script>
-        let currentLang = 'es';
+        const garments = {
+            'blazer': 8, 'jacket': 8, 'leather jacket': 10, 'shirt': 7,
+            'white shirt': 8, 'flannel shirt': 10, 'fitted shirt': 10,
+            'blouse': 7, 'peasant blouse': 10, 'top': 6, 'baby tee': 10,
+            'tube top': 9, 'halter': 9, 'crop top': 8, 'tank top': 7,
+            'corset': 10, 'body': 7, 'sweater': 7, 'cardigan': 8,
+            'short cardigan': 8, 'vest': 7, 'bomber': 7, 'hoodie': 7,
+            'windbreaker': 8, 'tech jacket': 10, 'wrap top': 8, 'pants': 6,
+            'wide pants': 8, 'tailored pants': 8, 'jeans': 7, 'straight jeans': 6,
+            'ripped jeans': 9, 'skinny jeans': 9, 'low-rise jeans': 10, 'denim': 8,
+            'worn denim': 8, 'cargo': 9, 'skirt': 7, 'pleated skirt': 7,
+            'pencil skirt': 10, 'midi skirt': 8, 'long skirt': 7, 'full skirt': 9,
+            'crossover skirt': 8, 'cargo skirt': 8, 'plaid skirt': 8, 'mini skirt': 8,
+            'shorts': 7, 'high-waisted shorts': 8, 'joggers': 6, 'flared pants': 7,
+            'leggings': 5, 'tights': 7, 'dress': 8, 'floral dress': 9,
+            'midi dress': 8, 'long dress': 7, 'evening dress': 10,
+            'fitted dress': 7, 'knit dress': 6, 'wrap dress': 9,
+            'jumperskirt': 10, 'coat': 7, 'fur coat': 10,
+            'overcoat': 5, 'trench coat': 6, 'shawl': 5, 'apron': 6,
+            'puffed sleeves': 9, 'petticoat': 10, 'harness': 9
+        };
 
-        // Textos de la Interfaz
-        const uiTexts = {
+        const shoes = {
+            'sneakers': 7, 'white sneakers': 8, 'platform sneakers': 8,
+            'tech sneakers': 8, 'converse': 7, 'platforms': 9,
+            'heels': 8, 'stilettos': 9, 'pumps': 7, 'loafers': 6,
+            'oxfords': 8, 'boots': 6, 'tall boots': 7, 'field boots': 7,
+            'platform boots': 8, 'tactical boots': 9, 'biker boots': 9,
+            'combat boots': 9, 'booties': 8, 'ballet flats': 10, 'mary janes': 8,
+            'sandals': 5
+        };
+
+        const accessories = {
+            'pearls': 9, 'necklace': 6, 'delicate necklace': 6, 'choker': 6,
+            'studded choker': 9, 'earrings': 6, 'big earrings': 8, 'small earrings': 7,
+            'rings': 5, 'bracelets': 7, 'chain': 7, 'gold jewelry': 9,
+            'fine jewelry': 8, 'cameo': 10, 'watch': 5, 'classic watch': 6,
+            'hat': 6, 'beanie': 8, 'beret': 6, 'straw hat': 8, 'glasses': 9,
+            'sunglasses': 8, 'colored glasses': 7, 'spectacles': 9, 'oval glasses': 9,
+            'cat eye': 6, 'headband': 7, 'cap': 10, 'bows': 10, 'ribbon': 8,
+            'flowers in hair': 8, 'bandana': 6, 'scarf': 9, 'baseball cap': 6,
+            'bag': 5, 'shoulder bag': 6, 'wicker bag': 9, 'basket': 8, 'baguette': 9,
+            'mini bag': 7, 'structured purse': 8, 'crossbody bag': 8,
+            'fanny pack': 5, 'backpack': 5, 'belt': 6, 'wide belt': 8,
+            'studded belt': 9, 'fan': 8, 'gloves': 7, 'umbrella': 7,
+            'buckles': 8, 'pins': 10, 'spikes': 8, 'studs': 10
+        };
+
+        const materials = {
+            'linen': 8, 'cotton': 7, 'gauze': 6, 'tulle': 9, 'wool': 7, 'merino wool': 9,
+            'tweed': 8, 'cashmere': 10, 'silk': 9, 'lace': 8,
+            'satin': 7, 'crochet': 8, 'leather': 8, 'suede': 6, 'denim': 8,
+            'vinyl': 10, 'latex': 10, 'nylon': 9, 'waterproof': 8, 'brocade': 10, 'fabric': 6
+        };
+
+        const colors = {
+            'black': 8, 'white': 7, 'gray': 7, 'light gray': 6,
+            'taupe': 8, 'beige': 8, 'cream': 6, 'ivory': 6, 'brown': 5,
+            'camel': 9, 'terracotta': 6, 'yellow': 6, 'gold': 8, 'red': 7,
+            'burgundy': 6, 'navy': 7, 'blue': 5, 'light blue': 6,
+            'green': 5, 'sage green': 8, 'olive': 5, 'lime green': 8,
+            'purple': 7, 'lilac': 6, 'lavender': 6, 'violet': 5, 'pink': 6,
+            'blush pink': 8, 'hot pink': 8, 'ballet pink': 9, 'light pink': 7,
+            'mauve': 8, 'baby pink': 7, 'silver': 8, 'holographic': 9,
+            'neon': 9, 'fuchsia': 7, 'magenta': 6
+        };
+
+        const patterns = {
+            'floral': 8, 'flowers': 8, 'animal print': 10, 'leopard': 10, 'zebra': 8,
+            'polka dots': 10, 'stripes': 6, 'plaid': 7, 'gingham': 7, 'houndstooth': 9,
+            'stars': 6, 'hearts': 5, 'butterflies': 9, 'leaves': 8, 'rhinestones': 9,
+            'glitter': 8, 'sparkles': 7, 'sequins': 7
+        };
+
+        const concepts = {
+            'minimalist': 8, 'polished': 9, 'neutral': 8, 'elegant': 8, 'formal': 7,
+            'executive': 8, 'sexy': 6, 'comfortable': 6, 'basic': 7, 'casual': 6,
+            'urban': 7, 'worn': 8, 'vintage': 9, 'retro': 9, 'nostalgic': 7,
+            'classic': 8, 'countryside': 8, 'natural': 7, 'rustic': 7, 'aristocratic': 10,
+            'ornate': 9, 'delicate': 8, 'feminine': 7, 'ultra-feminine': 8,
+            'romantic': 8, 'ethereal': 8, 'mystical': 6, 'dramatic': 8, 'sophisticated': 8,
+            'rebellious': 9, 'anarchy': 9, 'glam': 7, 'extravagant': 8, 'futuristic': 7,
+            'digital': 8, 'utilitarian': 10, 'rock': 9, 'pop': 7,
+            'stage': 8, 'idol': 8, 'fashion': 7, 'oversized': 8, 'layers': 8,
+            'structured': 6, 'forest': 6, 'luxury': 9, 'glamour': 9, 'quiet luxury': 10,
+            'y2k': 8, 'tanned': 8, 'blonde hair': 8, 'highlights': 7, 'long nails': 9,
+            'bangs': 8, 'colored hair': 10, 'magical': 8, 'alternative': 8,
+            'cybernetic': 9, 'sweet': 8, 'colorful': 9, 'mystery': 7, 'power': 8,
+            'ballet': 9, 'japanese': 8, 'k-pop': 9, 'modular': 8, 'functional': 9
+        };
+
+        const styleSignatures = {
+            'corporate goth': {
+                elements: { 'blazer': 8, 'jacket': 8, 'corset': 10, 'pleated skirt': 7, 'pants': 6, 'oxfords': 7, 'tall boots': 7, 'black': 9, 'gray': 6, 'silver': 6, 'leather': 7, 'choker': 6 },
+                breakdownFactors: { 'Predominantly black palette': 25, 'High contrast': 18, 'Structured silhouette': 15, 'Metallic accessories': 10, 'Dark textures': 5 },
+                requiredTheme: ['black', 'leather', 'silver'],
+                contradictions: ['blush pink', 'flowers', 'ballet flats'],
+                coherenceBonus: 15
+            },
+            'dark academia': {
+                elements: { 'blazer': 7, 'oxfords': 7, 'trench coat': 6, 'shirt': 6, 'brown': 5, 'gray': 7, 'navy': 6, 'tweed': 6, 'wool': 5, 'vest': 5, 'houndstooth': 7, 'spectacles': 7, 'pearls': 4, 'classic watch': 5 },
+                breakdownFactors: { 'Brown and gray palette': 22, 'Structured garments': 18, 'Woven materials': 14, 'Literary accessories': 11, 'Vintage cohesion': 8 },
+                requiredTheme: ['blazer', 'oxfords', 'gray', 'brown'],
+                contradictions: ['fluorescent', 'sparkles', 'neon'],
+                coherenceBonus: 12
+            },
+            'old money': {
+                elements: { 'camel': 10, 'trench coat': 7, 'loafers': 6, 'beige': 8, 'cream': 5, 'pearls': 9, 'classic watch': 6, 'minimalist': 8, 'tweed': 6, 'merino wool': 9, 'cashmere': 10 },
+                breakdownFactors: { 'Subtle neutral palette': 28, 'Luxury materials': 16, 'Classic accessories': 14, 'Aesthetic silence': 12, 'No logos': 10 },
+                requiredTheme: ['camel', 'beige', 'white', 'pearls'],
+                contradictions: ['neon', 'glitter', 'sequins'],
+                coherenceBonus: 14
+            },
+            'coquette': {
+                elements: { 'blush pink': 10, 'ballet pink': 9, 'pearls': 9, 'ballet flats': 10, 'lace': 8, 'bows': 10, 'white': 7, 'cream': 6, 'satin': 7, 'gauze': 6, 'tulle': 7 },
+                breakdownFactors: { 'Pink dominance': 26, 'Soft textures': 16, 'Delicate accessories': 14, 'Low contrast': 11, 'Romance': 8 },
+                requiredTheme: ['pink', 'pearls', 'white', 'ballet flats'],
+                contradictions: ['black', 'leather', 'combat boots'],
+                coherenceBonus: 13
+            },
+            'gothic': {
+                elements: { 'black': 10, 'corset': 10, 'lace': 8, 'choker': 7, 'leather': 8, 'silver': 7, 'tall boots': 8, 'burgundy': 6, 'leather jacket': 10 },
+                breakdownFactors: { 'Total dark palette': 28, 'Dramatic textures': 16, 'Gothic accessories': 15, 'Dramatic silhouette': 12, 'Visual coherence': 9 },
+                requiredTheme: ['black', 'corset', 'leather'],
+                contradictions: ['blush pink', 'gold', 'bright'],
+                coherenceBonus: 15
+            },
+            'minimalist': {
+                elements: { 'gray': 8, 'black': 8, 'white': 8, 'beige': 7, 'oversized': 8, 'structured': 7, 'cotton': 6, 'linen': 6, 'polished': 9, 'neutral': 8 },
+                breakdownFactors: { 'Absence of ornament': 30, 'Monochrome': 18, 'Structural simplicity': 16, 'Basic materials': 12, 'Visual clarity': 14 },
+                requiredTheme: ['neutral', 'white', 'gray'],
+                contradictions: ['animal print', 'colorful', 'patterns'],
+                coherenceBonus: 10
+            },
+            'boho': {
+                elements: { 'crochet': 8, 'linen': 8, 'gauze': 7, 'lace': 7, 'hat': 7, 'suede': 6, 'flowers': 7, 'natural': 8, 'sage green': 7, 'cream': 6 },
+                breakdownFactors: { 'Natural materials': 24, 'Handcrafted textures': 18, 'Visual freedom': 16, 'Natural elements': 11, 'Fluidity': 11 },
+                requiredTheme: ['natural', 'crochet', 'linen'],
+                contradictions: ['industrial', 'metallic', 'neon'],
+                coherenceBonus: 11
+            },
+            'streetwear': {
+                elements: { 'cargo': 9, 'hoodie': 8, 'oversized': 8, 'baseball cap': 7, 'sneakers': 8, 'fanny pack': 6, 'denim': 7, 'black': 7, 'gray': 7, 'urban': 7 },
+                breakdownFactors: { 'Relaxed silhouette': 24, 'Functionality': 16, 'Contemporary': 15, 'Urban vibes': 14, 'Purposeful informality': 11 },
+                requiredTheme: ['oversized', 'cargo', 'sneakers'],
+                contradictions: ['elegant', 'formal', 'evening dress'],
+                coherenceBonus: 9
+            },
+            'romantic': {
+                elements: { 'lace': 9, 'satin': 8, 'pink': 7, 'gauze': 7, 'tulle': 8, 'dress': 8, 'flowers': 7, 'pearls': 7, 'delicate': 8 },
+                breakdownFactors: { 'Soft textures': 22, 'Emotional palette': 18, 'Delicate details': 16, 'Soft luminosity': 12, 'Aesthetic nostalgia': 12 },
+                requiredTheme: ['lace', 'satin', 'pink'],
+                contradictions: ['industrial', 'metallic', 'neon'],
+                coherenceBonus: 12
+            },
+            'cottagecore': {
+                elements: { 'floral dress': 10, 'midi dress': 9, 'peasant blouse': 10, 'midi skirt': 8, 'linen': 9, 'crochet': 8, 'lace': 7, 'flowers': 9, 'gingham': 8, 'sage green': 8, 'cream': 7, 'beige': 6, 'straw hat': 8, 'wicker bag': 9 },
+                breakdownFactors: { 'Floral patterns': 22, 'Natural materials': 18, 'Countryside palette': 16, 'Handcrafted accessories': 12, 'Romantic silhouettes': 12 },
+                requiredTheme: ['linen', 'flowers', 'green'],
+                contradictions: ['neon', 'latex', 'combat boots'],
+                coherenceBonus: 15
+            },
+            'y2k': {
+                elements: { 'baby tee': 10, 'low-rise jeans': 10, 'crop top': 9, 'denim': 9, 'glitter': 9, 'rhinestones': 9, 'silver': 9, 'hot pink': 8, 'butterflies': 10, 'platforms': 9, 'oval glasses': 9, 'choker': 7, 'y2k': 9 },
+                breakdownFactors: { 'Baby tees and crop tops': 24, 'Low-rise jeans': 20, 'Shiny accessories': 16, 'Y2K palette': 14, '2000s nostalgia': 11 },
+                requiredTheme: ['denim', 'baby tee', 'pink'],
+                contradictions: ['tweed', 'pearls', 'trench coat'],
+                coherenceBonus: 15
+            },
+            'acubi': {
+                elements: { 'cargo': 10, 'oversized': 9, 'white shirt': 8, 'baby tee': 8, 'gray': 9, 'black': 9, 'beanie': 8, 'sneakers': 8, 'shoulder bag': 7, 'layers': 8 },
+                breakdownFactors: { 'Cargo as central': 22, 'Oversized silhouette': 20, 'Neutral palette': 18, 'Strategic layering': 14, 'Urban minimalism': 11 },
+                requiredTheme: ['gray', 'oversized', 'cargo'],
+                contradictions: ['lace', 'pearls', 'ruffles'],
+                coherenceBonus: 14
+            },
+            'gyaru': {
+                elements: { 'animal print': 15, 'leopard': 10, 'mini skirt': 9, 'platforms': 10, 'long nails': 10, 'big earrings': 9, 'tanned': 8, 'blonde hair': 8, 'glam': 8 },
+                breakdownFactors: { 'Dominant animal print': 26, 'Platforms': 18, 'Tan and long nails': 16, 'Voluminous accessories': 12, 'Extravagant energy': 8 },
+                requiredTheme: ['animal print', 'platforms', 'long nails'],
+                contradictions: ['linen', 'countryside', 'minimalist'],
+                coherenceBonus: 15
+            },
+            'casual': {
+                elements: { 'jeans': 8, 'sneakers': 8, 'shirt': 7, 'hoodie': 7, 'cotton': 7, 'gray': 6, 'black': 6, 'white': 6, 'comfortable': 7, 'basic': 7 },
+                breakdownFactors: { 'Comfortable garments': 24, 'Accessible footwear': 18, 'Basic colors': 16, 'Functionality': 12, 'Versatility': 10 },
+                requiredTheme: ['jeans', 'sneakers', 'comfortable'],
+                contradictions: ['corset', 'evening dress', 'formal'],
+                coherenceBonus: 10
+            },
+            'grunge': {
+                elements: { 'flannel shirt': 15, 'ripped jeans': 10, 'combat boots': 10, 'black': 9, 'gray': 8, 'leather': 7, 'biker boots': 9, 'converse': 7, 'chain': 7, 'worn': 9 },
+                breakdownFactors: { 'Flannel shirt': 24, 'Ripped jeans': 20, 'Dark palette': 16, 'Worn textures': 14, 'Alternative attitude': 11 },
+                requiredTheme: ['flannel shirt', 'black', 'ripped jeans'],
+                contradictions: ['pearls', 'satin', 'blush pink'],
+                coherenceBonus: 15
+            },
+            'clean girl': {
+                elements: { 'white': 10, 'beige': 10, 'minimalist': 10, 'polished': 10, 'white shirt': 8, 'linen': 7, 'cotton': 7, 'white sneakers': 8, 'small earrings': 7, 'delicate necklace': 7 },
+                breakdownFactors: { 'White-beige palette': 26, 'Rigorous minimalism': 20, 'Delicate accessories': 16, 'Visual cleanliness': 14, 'Discrete sophistication': 12 },
+                requiredTheme: ['white', 'beige', 'minimalist'],
+                contradictions: ['animal print', 'glitter', 'neon'],
+                coherenceBonus: 15
+            },
+            'balletcore': {
+                elements: { 'ballet flats': 15, 'tulle': 10, 'ballet pink': 10, 'mauve': 8, 'wrap top': 8, 'pleated skirt': 8, 'ribbon': 9, 'bows': 8, 'pearls': 7, 'delicate': 8 },
+                breakdownFactors: { 'Ballet flats iconic': 26, 'Tulle and gauze': 20, 'Ballet pink': 18, 'Romantic details': 12, 'Dancer grace': 8 },
+                requiredTheme: ['tulle', 'ballet flats', 'pink'],
+                contradictions: ['combat boots', 'leather', 'cargo'],
+                coherenceBonus: 15
+            },
+            'office siren': {
+                elements: { 'pencil skirt': 15, 'fitted shirt': 10, 'blazer': 9, 'spectacles': 10, 'stilettos': 9, 'gray': 8, 'black': 8, 'white': 7, 'structured purse': 8, 'formal': 8 },
+                breakdownFactors: { 'Pencil skirt': 24, 'Glasses as accessory': 20, 'Formal palette': 16, 'Structured accessories': 14, 'Power silhouette': 11 },
+                requiredTheme: ['pencil skirt', 'blazer', 'spectacles'],
+                contradictions: ['crochet', 'cargo', 'hoodie'],
+                coherenceBonus: 16
+            },
+            'fairycore': {
+                elements: { 'gauze': 9, 'flowers': 9, 'lavender': 9, 'sage green': 8, 'lace': 8, 'tulle': 8, 'long dress': 8, 'flowers in hair': 9, 'butterflies': 8, 'ethereal': 8 },
+                breakdownFactors: { 'Ethereal textures': 24, 'Flowers and nature': 20, 'Soft colors': 16, 'Magical accessories': 12, 'Magical aura': 8 },
+                requiredTheme: ['gauze', 'flowers', 'lavender'],
+                contradictions: ['latex', 'neon', 'industrial'],
+                coherenceBonus: 15
+            },
+            'fairy grunge': {
+                elements: { 'combat boots': 10, 'oversized': 9, 'lace': 7, 'gauze': 7, 'gray': 9, 'black': 9, 'long skirt': 8, 'biker boots': 8, 'layers': 8, 'alternative': 8 },
+                breakdownFactors: { 'Fusion of worlds': 22, 'Combat boots': 18, 'Ethereal overlay': 16, 'Dark natural palette': 14, 'Grunge-fairy mystery': 10 },
+                requiredTheme: ['combat boots', 'oversized', 'gray'],
+                contradictions: ['glitter', 'neon', 'office'],
+                coherenceBonus: 15
+            },
+            'k-pop': {
+                elements: { 'crop top': 8, 'cargo': 8, 'sneakers': 9, 'mini skirt': 8, 'k-pop': 10, 'blazer': 7, 'black': 7, 'white': 7, 'baseball cap': 7, 'stage': 8 },
+                breakdownFactors: { 'Bold silhouette': 22, 'Style mix': 18, 'Stage accessories': 14, 'Idol inspiration': 12, 'Contemporary': 10 },
+                requiredTheme: ['crop top', 'sneakers', 'k-pop'],
+                contradictions: ['countryside', 'crochet'],
+                coherenceBonus: 14
+            },
+            'douyin': {
+                elements: { 'bows': 10, 'mary janes': 10, 'baby tee': 9, 'mini skirt': 9, 'pink': 8, 'white': 8, 'tights': 8, 'pearls': 8, 'ultra-feminine': 8, 'sweet': 8 },
+                breakdownFactors: { 'Prominent bows': 22, 'Mary janes': 18, 'Pink-white palette': 16, 'Romantic accessories': 14, 'Asian femininity': 12 },
+                requiredTheme: ['bows', 'mary janes', 'mini skirt'],
+                contradictions: ['combat boots', 'oversized'],
+                coherenceBonus: 16
+            },
+            'emo': {
+                elements: { 'skinny jeans': 10, 'black': 10, 'flannel shirt': 10, 'studded belt': 9, 'combat boots': 8, 'chain': 8, 'choker': 7, 'bangs': 9, 'converse': 7 },
+                breakdownFactors: { 'Skinny jeans': 24, 'Dark palette': 20, 'Studded accessories': 16, 'Alternative style': 14, 'Visual identity': 11 },
+                requiredTheme: ['black', 'skinny jeans', 'studs'],
+                contradictions: ['blush pink', 'flowers'],
+                coherenceBonus: 15
+            },
+            'scene': {
+                elements: { 'colored hair': 15, 'neon': 10, 'skinny jeans': 8, 'hoodie': 7, 'hot pink': 8, 'lime green': 8, 'animal print': 7, 'converse': 7, 'extravagant': 9 },
+                breakdownFactors: { 'Colored hair': 26, 'Neon palette': 22, 'Eye-catching accessories': 14, 'Digital aesthetic': 12, 'Pure energy': 11 },
+                requiredTheme: ['neon', 'colored hair'],
+                contradictions: ['minimalist', 'old money'],
+                coherenceBonus: 15
+            },
+            'rococo': {
+                elements: { 'corset': 10, 'brocade': 15, 'evening dress': 10, 'full skirt': 9, 'lace': 9, 'satin': 9, 'silk': 9, 'blush pink': 8, 'pearls': 10, 'cameo': 10, 'fan': 8, 'gold': 8, 'aristocratic': 10 },
+                breakdownFactors: { 'Dramatic structures': 26, 'Brocade and satin': 20, 'Ornamental jewelry': 16, 'Pink-gold palette': 14, 'Opulence': 12 },
+                requiredTheme: ['corset', 'brocade', 'pearls'],
+                contradictions: ['cargo', 'hoodie', 'neon'],
+                coherenceBonus: 18
+            },
+            'lolita': {
+                elements: { 'jumperskirt': 15, 'petticoat': 15, 'bows': 10, 'cap': 10, 'mary janes': 9, 'lace': 8, 'white': 8, 'tights': 8, 'umbrella': 7, 'japanese': 9 },
+                breakdownFactors: { 'Jumperskirt': 28, 'Voluminous petticoat': 22, 'Mary janes': 18, 'Bows and details': 14, 'Iconic silhouette': 10 },
+                requiredTheme: ['petticoat', 'bows', 'jumperskirt'],
+                contradictions: ['cargo', 'oversized'],
+                coherenceBonus: 18
+            },
+            'punk': {
+                elements: { 'leather jacket': 15, 'studs': 15, 'pins': 10, 'ripped jeans': 9, 'leather': 10, 'black': 9, 'combat boots': 9, 'biker boots': 8, 'chain': 8, 'rebellious': 10, 'anarchy': 9 },
+                breakdownFactors: { 'Leather and studs': 28, 'Leather jacket': 20, 'Combat boots': 16, 'Rebellious attitude': 14, 'Punk details': 10 },
+                requiredTheme: ['leather', 'studs', 'leather jacket'],
+                contradictions: ['pearls', 'countryside'],
+                coherenceBonus: 17
+            },
+            'pin-up': {
+                elements: { 'polka dots': 15, 'wrap dress': 10, 'scarf': 10, 'pencil skirt': 9, 'red': 8, 'white': 8, 'wide belt': 8, 'stilettos': 8, 'cat eye': 7, 'retro': 9 },
+                breakdownFactors: { 'Polka dots': 26, 'Retro silhouette': 20, 'Scarf': 16, 'Vintage palette': 14, 'Accessible glamour': 10 },
+                requiredTheme: ['polka dots', 'scarf', 'retro'],
+                contradictions: ['cargo', 'oversized'],
+                coherenceBonus: 17
+            },
+            'vintage': {
+                elements: { 'houndstooth': 10, 'tweed': 9, 'midi dress': 8, 'cardigan': 8, 'brown': 7, 'gray': 7, 'plaid': 7, 'pearls': 7, 'oxfords': 8, 'retro': 9, 'classic': 8 },
+                breakdownFactors: { 'Houndstooth': 22, 'Tweed': 18, 'Midi silhouette': 16, 'Classic accessories': 14, 'Elegant nostalgia': 10 },
+                requiredTheme: ['tweed', 'houndstooth', 'vintage'],
+                contradictions: ['neon', 'glitter'],
+                coherenceBonus: 16
+            },
+            'mob wife': {
+                elements: { 'fur coat': 15, 'fur': 15, 'gold jewelry': 10, 'sunglasses': 9, 'animal print': 9, 'black': 8, 'gold': 8, 'stilettos': 8, 'luxury': 10, 'glamour': 9 },
+                breakdownFactors: { 'Fur coat': 26, 'Gold jewelry': 20, 'Sunglasses': 16, 'Luxury palette': 14, 'Magnetic power': 10 },
+                requiredTheme: ['fur', 'gold', 'fur coat'],
+                contradictions: ['minimalist', 'countryside'],
+                coherenceBonus: 18
+            },
+            'techwear': {
+                elements: { 'cargo': 10, 'tech jacket': 15, 'harness': 10, 'nylon': 10, 'black': 9, 'tactical boots': 9, 'buckles': 8, 'utilitarian': 10, 'functional': 9, 'modular': 8 },
+                breakdownFactors: { 'Utilitarian cargo': 24, 'Tech jacket': 20, 'Functional harness': 16, 'Nylon': 14, 'Modular design': 11 },
+                requiredTheme: ['cargo', 'nylon', 'tech jacket'],
+                contradictions: ['lace', 'pearls'],
+                coherenceBonus: 18
+            },
+            'cyberpunk': {
+                elements: { 'neon': 15, 'vinyl': 15, 'latex': 10, 'oval glasses': 10, 'holographic': 9, 'silver': 8, 'black': 8, 'platform boots': 8, 'futuristic': 10, 'digital': 8 },
+                breakdownFactors: { 'Dominant neon': 26, 'Vinyl and latex': 22, 'Futuristic glasses': 16, 'Platforms': 12, 'Digital sensitivity': 10 },
+                requiredTheme: ['neon', 'vinyl', 'futuristic'],
+                contradictions: ['countryside', 'linen'],
+                coherenceBonus: 18
+            },
+            'rock chic': {
+                elements: { 'leather jacket': 10, 'leather': 9, 'black': 9, 'chain': 7, 'booties': 8, 'blazer': 7, 'stilettos': 7, 'rings': 6, 'rock': 9, 'sophisticated': 7 },
+                breakdownFactors: { 'Quality leather': 22, 'Rock attitude': 18, 'Elegant combination': 16, 'Metallic accessories': 14, 'Balance': 10 },
+                requiredTheme: ['leather', 'black', 'leather jacket'],
+                contradictions: ['flowers', 'blush pink'],
+                coherenceBonus: 16
+            },
+            'quiet luxury': {
+                elements: { 'cashmere': 15, 'camel': 10, 'merino wool': 10, 'tailored pants': 8, 'blazer': 8, 'cream': 8, 'taupe': 8, 'fine jewelry': 9, 'quiet luxury': 10 },
+                breakdownFactors: { 'Cashmere': 26, 'Camel': 20, 'Neutral palette': 16, 'Fine jewelry': 14, 'Elegant silence': 10 },
+                requiredTheme: ['cashmere', 'camel', 'merino wool'],
+                contradictions: ['glitter', 'neon', 'logos'],
+                coherenceBonus: 18
+            }
+        };
+
+        let currentLang = 'en';
+
+        const texts = {
             es: {
-                title: "Oráculo de Estilo",
-                subtitle: "Describí tu outfit y Nix hará el resto",
-                placeholder: "Ej: Llevo un top rosa con pantalones azules...",
-                btn: "🔮 Leer mi Outfit",
-                loading: "✨ Identificando texturas y colores...",
-                alert: "Nix necesita leer algo para hacer magia... ¡Escribí tu outfit!",
-                eyes: "Ojos", face: "Rostro", lips: "Labios", nixTip: "La sabiduría de Nix"
+                detectedGarments: "Prendas Detectadas",
+                styleDetection: "Detección de Estilos",
+                visualAnalysis: "Análisis Visual",
+                narration: "📖 La Historia de Tu Look",
+                makeup: "💄 Maquillaje Recomendado",
+                toAvoid: "⚠️ Qué Evitar",
+                finalVerdict: "✨ Veredicto Final",
+                finalScore: "Índice de Armonía Visual",
+                alert: "Por favor, describí tu outfit para continuar..."
             },
             en: {
-                title: "Styling Oracle",
-                subtitle: "Describe your outfit and let Nix do the magic",
-                placeholder: "e.g. I'm wearing a pink top with blue cargo pants...",
-                btn: "🔮 Read my Outfit",
-                loading: "✨ Identifying textures and colors...",
-                alert: "Nix needs to read something to cast a spell... Write your outfit!",
-                eyes: "Eyes", face: "Face", lips: "Lips", nixTip: "Nix's Wisdom"
+                detectedGarments: "Detected Garments",
+                styleDetection: "Style Detection",
+                visualAnalysis: "Visual Analysis",
+                narration: "📖 Your Look's Story",
+                makeup: "💄 Recommended Makeup",
+                toAvoid: "⚠️ What to Avoid",
+                finalVerdict: "✨ Final Verdict",
+                finalScore: "Visual Harmony Index",
+                alert: "Please describe your outfit to continue..."
             }
         };
 
-        // Diccionario Bilingüe (Entiende ES y EN al mismo tiempo)
-        const dictionary = {
-            colors: {
-                'rosa': ['rosa', 'fucsia', 'magenta', 'pastel', 'rosado', 'pink', 'fuchsia', 'rose'],
-                'azul': ['azul', 'celeste', 'jean', 'denim', 'marino', 'blue', 'navy', 'cyan'],
-                'rojo': ['rojo', 'vino', 'bordo', 'cereza', 'red', 'burgundy', 'wine', 'cherry'],
-                'verde': ['verde', 'esmeralda', 'oliva', 'militar', 'green', 'emerald', 'olive'],
-                'neutroClaro': ['blanco', 'beige', 'crema', 'crudo', 'nude', 'white', 'cream'],
-                'neutroOscuro': ['negro', 'gris', 'oscuro', 'carbon', 'black', 'grey', 'gray', 'dark'],
-                'metalico': ['dorado', 'plateado', 'brillos', 'lentejuelas', 'gold', 'silver', 'metallic', 'sequins']
-            },
-            styles: {
-                'casual': ['cargo', 'zapatillas', 'jogger', 'remera', 'casual', 'sneakers', 't-shirt'],
-                'noche': ['vestido', 'corset', 'noche', 'fiesta', 'seda', 'dress', 'night', 'party', 'silk']
-            }
-        };
-
-        // Respuestas en ambos idiomas
-        const responses = {
+        const narratives = {
             es: {
-                default: {
-                    ojos: "Sombras neutras y máscara de pestañas.",
-                    rostro: "Piel luminosa y rubor sutil.",
-                    labios: "Gloss hidratante o tono nude.",
-                    tip: "Tu outfit habla por sí solo, mantené un maquillaje balanceado."
-                },
-                rosa_azul: {
-                    ojos: "Delineado fino o sombras champagne muy suaves para no recargar.",
-                    rostro: "Rubor rosado bebé, colocado alto en los pómulos para conectar con el top.",
-                    labios: "Gloss rosado o tinta de labios esfumada.",
-                    tip: "Al tener contraste (Rosa/Azul), unificamos el rostro tirando hacia el rosa del top que está más cerca de tu cara."
-                },
-                rojo: {
-                    ojos: "Ojos muy limpios, solo máscara o un delineado cat-eye clásico.",
-                    rostro: "Contorno suave, nada de rubor exagerado.",
-                    labios: "Rojo a tono con la prenda, o un labial nude mate.",
-                    tip: "El rojo es protagonista. La regla es: labios rojos + ojos simples, o labios nude + todo simple."
-                },
-                azul: {
-                    ojos: "Tonos tierra, cobre o naranjas suaves. ¡Harán resaltar el azul!",
-                    rostro: "Rubor durazno cálido.",
-                    labios: "Labial terracota o marrón cálido.",
-                    tip: "Regla de complementarios: los cobres y tierras se potencian increíblemente con la ropa azul o denim."
-                },
-                verde: {
-                    ojos: "Dorado, verde oliva difuminado o marrones cálidos.",
-                    rostro: "Bronzer marcado para un efecto 'sunkissed'.",
-                    labios: "Marrón brillante o terracota.",
-                    tip: "El verde ama los tonos tierra y dorados. Te dará una vibra muy cálida."
-                },
-                rosa: {
-                    ojos: "Sombra malva o delineado marrón suave.",
-                    rostro: "Rubor rosa a juego con el outfit.",
-                    labios: "Labial nude rosado.",
-                    tip: "Look monocromático. Usar la misma familia de colores de tu ropa en el rostro grita 'Elegancia'."
-                },
-                metalico: {
-                    ojos: "Smokey eye profundo O sombra ultra brillante.",
-                    rostro: "Piel mate para balancear el brillo del outfit.",
-                    labios: "Nude neutro.",
-                    tip: "Tenés brillos en la ropa, así que creamos un solo punto focal en el rostro para no competir."
-                }
+                'corporate goth': 'La estructura del blazer establece una presencia fuerte desde el primer vistazo. Las capas, las texturas y la combinación de tonos profundos construyen una estética sobria con un dramatismo elegante. El resultado es un look que transmite autoridad, misterio y refinamiento sin perder equilibrio visual.',
+                'dark academia': 'Una composición académica y literaria. Los colores tierra, los materiales tejidos y la estructura clásica evocan bibliotecas y espacios intelectuales. Cada elemento cuenta una historia de pensamiento y estilo clásico contemporáneo.',
+                'old money': 'El lujo invisible susurra en cada detalle. La neutralidad de la paleta, la discreción de los accesorios y la ausencia de logos hablan de una elegancia que no necesita gritar.',
+                'coquette': 'La suavidad impregna cada rincón. Las texturas delicadas, los colores pastel y los accesorios románticos tejen una narrativa de ternura y feminidad.',
+                'gothic': 'El dramatismo fluye en cada línea. Negro profundo, texturas lujuriosas y accesorios metálicos crean una atmósfera de misterio elegante.',
+                'minimalist': 'La pureza visual domina. Cada elemento se justifica por su necesidad. La ausencia es tan poderosa como la presencia.',
+                'boho': 'La libertad tejida en telas naturales. Los materiales artesanales y las texturas libres construyen un look que respira libremente.',
+                'streetwear': 'La contemporaneidad urbana hecha prenda. La comodidad se encuentra con la actitud en un look relevante.',
+                'romantic': 'La delicadeza es la estrella. Encajes, texturas suaves y tonos románticos crean ternura lírica.',
+                'cottagecore': 'Un susurro de campo en la ciudad. Las flores y los materiales naturales construyen un mundo de ensueño rural.',
+                'y2k': 'Nostalgia digital en toda su gloria. Baby tees y accesorios brillantes celebran los 2000.',
+                'acubi': 'Minimalismo urbano con actitud. Los cargos y la paleta neutral construyen una silueta relajada pero intencional.',
+                'gyaru': 'La extravagancia radiante. Animal prints y plataformas crean un look que demanda atención.',
+                'casual': 'Simplicidad deliberada. Jean, zapatillas y prendas cómodas tejen una estética accesible.',
+                'grunge': 'La rebelión hecha look. Camisetas rotas y jean gastado crean una atmósfera sofisticada.',
+                'clean girl': 'Lujo silencioso en estado puro. Blanco y beige crean una estética de pulcritud aspiracional.',
+                'balletcore': 'Gracia en movimiento. Bailarinas y tutú construyen una estética de delicadeza estructurada.',
+                'office siren': 'Poder femenino refinado. Falda lápiz y lentes crean un look de autoridad sedosa.',
+                'fairycore': 'Magia envuelta en gasa. Flores y texturas etéreas crean un look de fantasía accesible.',
+                'fairy grunge': 'La colisión de dos mundos. Encaje oscuro y combat boots crean contraste cautivador.',
+                'k-pop': 'Impacto visual multi-estratificado. Crop tops y accesorios llamativos crean un look stage-ready.',
+                'douyin': 'Feminidad asiática celestial. Moños y mary jane crean dulzura concentrada.',
+                'emo': 'Angst romántico en forma visual. Skinny jeans y cinturones con tachas crean autoexpresión oscura.',
+                'scene': 'Explosión de color y actitud. Cabello neón crea un look imposible de ignorar.',
+                'rococo': 'Opulencia sin disculpas. Brocado y corset crean un look de aristocracia teatral.',
+                'lolita': 'Inocencia sofisticada. Petticoat y moños crean un look de cuento de hadas histórico.',
+                'punk': 'Revolución vestida. Cuero y tachas crean un look de rebelión pura.',
+                'pin-up': 'Retro glamour accesible. Lunares y pañuelo crean un look de coquetería vintage.',
+                'vintage': 'Historia condensada. Tweed y pata de gallo crean un look de autenticidad histórica.',
+                'mob wife': 'Lujo amenazante. Abrigo de piel y joyería dorada crean un look de poder magnético.',
+                'techwear': 'Funcionalidad futurista. Cargo y arnés crean un look de preparación actualizada.',
+                'cyberpunk': 'Futuro dystópico ahora. Neón y vinilo crean un look de ciencia ficción tangible.',
+                'rock chic': 'Rock sofisticado. Cuero y elegancia crean un look de rocker refinado.',
+                'quiet luxury': 'Lujo tan discreto que grita. Cachemira y camel crean un look de sofisticación pura.'
             },
             en: {
-                default: {
-                    ojos: "Neutral eyeshadows and mascara.",
-                    rostro: "Glowing skin and subtle blush.",
-                    labios: "Hydrating gloss or a nude shade.",
-                    tip: "Your outfit speaks for itself, keep your makeup balanced."
-                },
-                rosa_azul: {
-                    ojos: "Thin eyeliner or very soft champagne shadows to avoid overdoing it.",
-                    rostro: "Baby pink blush, placed high on the cheekbones to match the top.",
-                    labios: "Pink gloss or smudged lip tint.",
-                    tip: "Since we have a color contrast (Pink/Blue), we harmonize the face leaning towards the pink top that is closer to your face."
-                },
-                rojo: {
-                    ojos: "Very clean eyes, just mascara or a classic cat-eye liner.",
-                    rostro: "Soft contour, no exaggerated blush.",
-                    labios: "Matching red lip, or a completely matte nude lipstick.",
-                    tip: "Red is the main character. The rule: red lips + simple eyes, or nude lips + simple everything."
-                },
-                azul: {
-                    ojos: "Earth tones, copper, or soft oranges. They will make the blue pop!",
-                    rostro: "Warm peach blush.",
-                    labios: "Terracotta or warm brown lipstick.",
-                    tip: "Complementary rule: coppers and earth tones look incredible with blue or denim clothes."
-                },
-                verde: {
-                    ojos: "Gold, blended olive green, or warm browns.",
-                    rostro: "Strong bronzer for a 'sunkissed' effect.",
-                    labios: "Glossy brown or terracotta.",
-                    tip: "Green loves earth tones and golds. It gives a very warm, organic vibe."
-                },
-                rosa: {
-                    ojos: "Mauve shadow or soft brown liner.",
-                    rostro: "Matching pink blush.",
-                    labios: "Pinkish nude lipstick.",
-                    tip: "Monochromatic look. Wearing the same color family as your clothes on your face screams 'Elegance'."
-                },
-                metalico: {
-                    ojos: "Deep smokey eye OR ultra-shimmery shadow.",
-                    rostro: "Matte skin to balance the outfit's shine.",
-                    labios: "Neutral nude.",
-                    tip: "You have glitter on your clothes, so we create a single focal point on the face to avoid competing."
-                }
+                'corporate goth': 'Strong presence from first glance. Layers and deep tones build sober aesthetic with elegant drama. Authority, mystery, and refinement without losing visual balance.',
+                'dark academia': 'Academic and literary composition. Earth tones and classical structure evoke intellectual spaces. Each element tells a story of thought and classic contemporary style.',
+                'old money': 'Invisible luxury whispers in every detail. Neutral palette and discretion speak of elegance that doesn\'t need to shout. Quiet confidence.',
+                'coquette': 'Softness permeates every corner. Delicate textures and romantic accessories weave tenderness and femininity.',
+                'gothic': 'Drama flows through every line. Deep black and luxurious textures create elegant mystery.',
+                'minimalist': 'Visual purity dominates. Each element justified by necessity. Absence is as powerful as presence.',
+                'boho': 'Freedom woven into natural fabrics. Handcrafted materials build a look that breathes freely.',
+                'streetwear': 'Urban contemporaneity made garment. Comfort meets attitude in a relevant look.',
+                'romantic': 'Delicacy is the star. Lace, soft textures and romantic tones create lyrical tenderness.',
+                'cottagecore': 'A whisper of countryside. Flowers and natural materials build rural daydreams.',
+                'y2k': 'Digital nostalgia in glory. Baby tees and shiny accessories celebrate the 2000s.',
+                'acubi': 'Urban minimalism with attitude. Cargo and neutral palette create relaxed but intentional silhouette.',
+                'gyaru': 'Radiant extravagance. Animal prints and platforms create a look demanding attention.',
+                'casual': 'Deliberate simplicity. Jeans and comfortable clothes weave accessibility.',
+                'grunge': 'Rebellion made look. Torn tees and worn denim create sophisticated anti-establishment.',
+                'clean girl': 'Pure quiet luxury. White and beige create aspirational cleanliness aesthetic.',
+                'balletcore': 'Grace in motion. Ballet flats and tutus build structured delicacy.',
+                'office siren': 'Refined feminine power. Pencil skirt and glasses create silky authority look.',
+                'fairycore': 'Magic wrapped in gauze. Flowers and ethereal textures create accessible fantasy.',
+                'fairy grunge': 'Collision of two worlds. Dark lace and combat boots create captivating contrast.',
+                'k-pop': 'Multi-layered visual impact. Crop tops and striking accessories create stage-ready look.',
+                'douyin': 'Celestial Asian femininity. Bows and mary janes create concentrated sweetness.',
+                'emo': 'Romantic angst in visual form. Skinny jeans and studded belts create dark self-expression.',
+                'scene': 'Explosion of color and attitude. Neon hair creates impossible-to-ignore look.',
+                'rococo': 'Opulence without apologies. Brocade and corset create theatrical aristocracy look.',
+                'lolita': 'Sophisticated innocence. Petticoat and bows create historic fairy tale look.',
+                'punk': 'Revolution dressed. Leather and studs create pure rebellion look.',
+                'pin-up': 'Accessible retro glamour. Polka dots and scarf create vintage coquetry look.',
+                'vintage': 'Condensed history. Tweed and houndstooth create historical authenticity look.',
+                'mob wife': 'Threatening luxury. Fur coat and gold jewelry create magnetic power look.',
+                'techwear': 'Futuristic functionality. Cargo and harness create updated preparedness look.',
+                'cyberpunk': 'Dystopian future now. Neon and vinyl create tangible science fiction look.',
+                'rock chic': 'Sophisticated rock. Leather and elegance create refined rocker look.',
+                'quiet luxury': 'Luxury so quiet it screams. Cashmere and camel create pure sophistication.'
             }
         };
+
+        function parseOutfitAdvanced(text) {
+            text = text.toLowerCase();
+            const detected = {
+                garments: [],
+                shoes: [],
+                accessories: [],
+                materials: [],
+                colors: [],
+                patterns: [],
+                concepts: []
+            };
+
+            for (const item of Object.keys(garments)) {
+                if (text.includes(item)) detected.garments.push(item);
+            }
+            for (const item of Object.keys(shoes)) {
+                if (text.includes(item)) detected.shoes.push(item);
+            }
+            for (const item of Object.keys(accessories)) {
+                if (text.includes(item)) detected.accessories.push(item);
+            }
+            for (const item of Object.keys(materials)) {
+                if (text.includes(item)) detected.materials.push(item);
+            }
+            for (const item of Object.keys(colors)) {
+                if (text.includes(item)) detected.colors.push(item);
+            }
+            for (const item of Object.keys(patterns)) {
+                if (text.includes(item)) detected.patterns.push(item);
+            }
+            for (const item of Object.keys(concepts)) {
+                if (text.includes(item)) detected.concepts.push(item);
+            }
+
+            return detected;
+        }
+
+        function detectStylesAdvanced(detected) {
+            const scores = {};
+
+            for (const [style, signature] of Object.entries(styleSignatures)) {
+                scores[style] = 0;
+
+                const allElements = [
+                    ...detected.garments,
+                    ...detected.shoes,
+                    ...detected.accessories,
+                    ...detected.materials,
+                    ...detected.colors,
+                    ...detected.patterns,
+                    ...detected.concepts
+                ];
+
+                for (const element of allElements) {
+                    scores[style] += signature.elements[element] || 0;
+                }
+
+                for (const contradiction of signature.contradictions) {
+                    if (allElements.includes(contradiction)) {
+                        scores[style] -= 25;
+                    }
+                }
+
+                const hasRequiredTheme = signature.requiredTheme.some(item => 
+                    allElements.includes(item)
+                );
+                if (hasRequiredTheme && scores[style] > 20) {
+                    scores[style] += signature.coherenceBonus;
+                }
+
+                scores[style] = Math.max(0, scores[style]);
+            }
+
+            const sorted = Object.entries(scores)
+                .filter(([_, score]) => score > 0)
+                .sort(([_, a], [__, b]) => b - a)
+                .slice(0, 3);
+
+            return sorted.map(([style, score]) => ({
+                style,
+                score,
+                percentage: Math.min(Math.round((score / 120) * 100), 100)
+            }));
+        }
+
+        function generateBreakdown(style) {
+            const signature = styleSignatures[style];
+            const breakdown = [];
+
+            for (let [factor, points] of Object.entries(signature.breakdownFactors)) {
+                breakdown.push({ factor, points });
+            }
+
+            return breakdown.slice(0, 5);
+        }
 
         function setLang(lang) {
             currentLang = lang;
             document.getElementById('lang-es').classList.toggle('active', lang === 'es');
             document.getElementById('lang-en').classList.toggle('active', lang === 'en');
-            
-            // Actualizar UI
-            document.getElementById('ui-title').innerText = uiTexts[lang].title;
-            document.getElementById('ui-subtitle').innerText = uiTexts[lang].subtitle;
-            document.getElementById('outfitText').placeholder = uiTexts[lang].placeholder;
-            document.getElementById('ui-btn').innerText = uiTexts[lang].btn;
-            document.getElementById('loading').innerText = uiTexts[lang].loading;
-            
-            // Limpiar resultados al cambiar idioma
             document.getElementById('resultCard').classList.remove('show');
         }
 
         function analizarTexto() {
-            const input = document.getElementById('outfitText').value.toLowerCase();
+            const input = document.getElementById('outfitText').value;
+            if (input.trim() === "") {
+                alert(texts[currentLang].alert);
+                return;
+            }
+
             const btn = document.getElementById('ui-btn');
             const loading = document.getElementById('loading');
             const resultCard = document.getElementById('resultCard');
-
-            if (input.trim() === "") {
-                alert(uiTexts[currentLang].alert);
-                return;
-            }
 
             resultCard.classList.remove('show');
             btn.style.display = 'none';
             loading.style.display = 'block';
 
             setTimeout(() => {
-                procesarMatch(input);
+                const detected = parseOutfitAdvanced(input);
+                const styles = detectStylesAdvanced(detected);
+
+                const breakdowns = {};
+                styles.forEach(s => {
+                    breakdowns[s.style] = generateBreakdown(s.style);
+                });
+
+                renderResults({
+                    ...detected,
+                    styles,
+                    breakdowns,
+                    narratives
+                });
+
                 loading.style.display = 'none';
                 btn.style.display = 'block';
                 resultCard.classList.add('show');
             }, 1500);
         }
 
-        function procesarMatch(texto) {
-            let coloresEncontrados = [];
-            let estiloEncontrado = "neutro";
+        function renderResults(data) {
+            const t = texts[currentLang];
+            let html = '';
 
-            // Buscar en el diccionario (que lee EN y ES a la vez)
-            for (const [colorFamily, keywords] of Object.entries(dictionary.colors)) {
-                if (keywords.some(word => texto.includes(word))) {
-                    coloresEncontrados.push(colorFamily);
-                }
-            }
-            for (const [styleFamily, keywords] of Object.entries(dictionary.styles)) {
-                if (keywords.some(word => texto.includes(word))) {
-                    estiloEncontrado = styleFamily;
-                }
-            }
+            const allDetected = [...data.garments, ...data.shoes, ...data.accessories, ...data.materials, ...data.colors, ...data.patterns, ...data.concepts];
 
-            generarRespuesta(coloresEncontrados, estiloEncontrado);
-        }
+            html += `<div class="section-title">👗 ${t.detectedGarments}</div>`;
+            html += `<div>`;
+            allDetected.forEach(g => html += `<span class="tag">${g.toUpperCase()}</span>`);
+            html += `</div>`;
 
-        function generarRespuesta(colores, estilo) {
-            let db = responses[currentLang];
-            let ans = db.default;
-
-            if (colores.length === 0) colores.push('neutroOscuro');
-            
-            // Lógica
-            if (colores.includes('rosa') && colores.includes('azul')) ans = db.rosa_azul;
-            else if (colores.includes('rojo') || colores.includes('vino')) ans = db.rojo;
-            else if (colores.includes('azul')) ans = db.azul;
-            else if (colores.includes('verde')) ans = db.verde;
-            else if (colores.includes('rosa')) ans = db.rosa;
-            else if (colores.includes('metalico')) ans = db.metalico;
-
-            // Etiquetas visuales dinámicas según el idioma
-            let tagsHtml = '';
-            colores.forEach(c => {
-                let tagName = c.toUpperCase();
-                if(currentLang === 'en') {
-                    tagName = tagName.replace('ROSA', 'PINK').replace('AZUL', 'BLUE').replace('ROJO', 'RED')
-                                     .replace('VERDE', 'GREEN').replace('NEUTROCLARO', 'LIGHT NEUTRALS')
-                                     .replace('NEUTROOSCURO', 'DARK NEUTRALS').replace('METALICO', 'METALLIC');
-                } else {
-                    tagName = tagName.replace('NEUTROCLARO', 'CLAROS').replace('NEUTROOSCURO', 'OSCUROS');
-                }
-                tagsHtml += `<span class="tag">🎨 ${tagName}</span>`;
+            html += `<div class="section-title">✨ ${t.styleDetection}</div>`;
+            data.styles.forEach(s => {
+                const breakdown = data.breakdowns[s.style] || [];
+                html += `<div class="style-score-detailed">`;
+                html += `<div class="style-header">`;
+                html += `<span class="style-name">${s.style.toUpperCase()}</span>`;
+                html += `<span class="style-percentage">${s.percentage}%</span>`;
+                html += `</div>`;
+                html += `<div class="style-bar"><div class="style-fill" style="width: ${s.percentage}%"></div></div>`;
+                html += `<div class="style-breakdown">`;
+                breakdown.forEach(item => {
+                    html += `<div class="breakdown-item">`;
+                    html += `<span class="breakdown-label">+${item.points}% ${item.factor}</span>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+                html += `</div>`;
             });
 
-            if (estilo === 'casual') tagsHtml += `<span class="tag">👟 STREET/CASUAL</span>`;
-            if (estilo === 'noche') tagsHtml += `<span class="tag">🥂 ${currentLang === 'en' ? 'NIGHT OUT' : 'NOCHE/ELEGANTE'}</span>`;
+            html += `<div class="section-title">💫 ${t.visualAnalysis}</div>`;
+            html += `<div class="analysis-block">`;
+            html += `<strong>Garments detected:</strong> ${data.garments.length}<br>`;
+            html += `<strong>Colors:</strong> ${data.colors.length}<br>`;
+            html += `<strong>Materials:</strong> ${data.materials.length}<br>`;
+            html += `<strong>Overall palette:</strong> ${data.styles[0]?.style || 'Unique'}<br>`;
+            html += `</div>`;
 
-            // Renderizar con los títulos en el idioma correcto
-            const t = uiTexts[currentLang];
+            const narrativeText = narratives[currentLang][data.styles[0]?.style] || 'Your look presents a unique visual identity.';
+            html += `<div class="section-title">${t.narration}</div>`;
+            html += `<div class="narrative-box">${narrativeText}</div>`;
+
+            html += `<div class="section-title">${t.makeup}</div>`;
+            html += `<div class="makeup-section">`;
+            html += `<div class="makeup-item">`;
+            html += `<div class="makeup-category">💄 General</div>`;
+            html += `<div class="makeup-content">Recommended makeup complements your detected aesthetic without competing with your outfit's main elements.</div>`;
+            html += `<div class="makeup-reason">💡 Total visual balance</div>`;
+            html += `</div>`;
+            html += `</div>`;
+
+            html += `<div class="section-title">${t.finalVerdict}</div>`;
+            html += `<div class="verdict-box">`;
+            html += `Your look communicates <strong>${data.styles[0]?.style || 'a unique aesthetic'}</strong> with high levels of sophistication and visual coherence.`;
+            html += `</div>`;
+
+            html += `<div class="final-score-box">`;
+            html += `<div class="final-score-title">${t.finalScore}</div>`;
             
-            document.getElementById('detectedTags').innerHTML = tagsHtml;
-            document.getElementById('matchContent').innerHTML = `
-                <div class="match-item"><span class="match-icon">👁️</span> <b>${t.eyes}:</b> ${ans.ojos}</div>
-                <div class="match-item"><span class="match-icon">😚</span> <b>${t.face}:</b> ${ans.rostro}</div>
-                <div class="match-item"><span class="match-icon">👄</span> <b>${t.lips}:</b> ${ans.labios}</div>
-                <div class="tip-nix"><b>🌙 ${t.nixTip}:</b> ${ans.tip}</div>
-            `;
+            const metrics = [
+                { label: 'Coherence', value: data.styles[0]?.percentage || 75 },
+                { label: 'Visual Balance', value: Math.min(100, (data.garments.length + data.colors.length) * 10) },
+                { label: 'Sophistication', value: 85 },
+                { label: 'Visual Impact', value: 88 }
+            ];
+
+            metrics.forEach(m => {
+                html += `<div class="score-metric">`;
+                html += `<div class="metric-header">`;
+                html += `<span class="metric-label">${m.label}</span>`;
+                html += `<span class="metric-value">${m.value}%</span>`;
+                html += `</div>`;
+                html += `<div class="metric-bar"><div class="metric-fill" style="width: ${m.value}%"></div></div>`;
+                html += `</div>`;
+            });
+
+            const avgScore = Math.round((metrics[0].value + metrics[1].value + metrics[2].value + metrics[3].value) / 4);
+            html += `<div style="text-align: center; margin-top: 15px; padding-top: 15px; border-top: 2px solid var(--rosa-suave);">`;
+            html += `<div style="font-size: 28px; font-weight: 700; color: var(--rosa-viejo);">${avgScore}/100</div>`;
+            html += `<div style="font-size: 11px; color: var(--borgoña); margin-top: 5px; text-transform: uppercase; letter-spacing: 1px;">Total Score</div>`;
+            html += `</div>`;
+            html += `</div>`;
+
+            document.getElementById('analysisContent').innerHTML = html;
         }
     </script>
 </body>
-</html
+</html>
