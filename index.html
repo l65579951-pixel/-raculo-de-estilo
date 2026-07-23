@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Styling Oracle - Professional AI Edition</title>
+    <title>NIX - Professional Makeup & Style Oracle</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     
     <style>
@@ -39,7 +39,7 @@
             border: 2px solid var(--borde);
             border-radius: 20px;
             padding: 40px 35px;
-            max-width: 850px;
+            max-width: 900px;
             width: 100%;
             box-shadow: 0 10px 40px rgba(180, 120, 135, 0.15), 0 0 30px rgba(212, 165, 165, 0.1);
             position: relative;
@@ -268,11 +268,6 @@
             font-weight: 500;
         }
 
-        .breakdown-points {
-            color: var(--rosa-viejo);
-            font-weight: 600;
-        }
-
         .narrative-box {
             background: linear-gradient(135deg, #FFFFFF 0%, var(--rosa-pálido) 100%);
             border: 2px solid var(--rosa-suave);
@@ -296,9 +291,12 @@
         }
 
         .makeup-item {
-            margin-bottom: 16px;
-            padding-bottom: 16px;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
             border-bottom: 1px solid var(--rosa-suave);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .makeup-item:last-child {
@@ -310,17 +308,19 @@
         .makeup-category {
             font-weight: 700;
             color: var(--borgoña);
-            font-size: 12px;
+            font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin-bottom: 8px;
             font-family: 'Playfair Display', serif;
+            min-width: 140px;
         }
 
         .makeup-content {
             font-size: 13px;
-            line-height: 1.7;
-            color: var(--texto-oscuro);
+            line-height: 1.6;
+            color: var(--rosa-viejo);
+            font-weight: 500;
+            text-align: right;
         }
 
         .makeup-reason {
@@ -436,14 +436,14 @@
             <span id="lang-en" class="active" onclick="setLang('en')">EN</span>
         </div>
 
-        <h1 id="ui-title">✨ Style Oracle ✨</h1>
-        <div id="ui-subtitle" class="subtitle">Describe your outfit and discover the secrets of perfect styling</div>
+        <h1 id="ui-title">✨ NIX - Style Oracle ✨</h1>
+        <div id="ui-subtitle" class="subtitle">Professional makeup analysis & outfit harmony</div>
 
         <textarea id="outfitText" rows="4" placeholder="E.g.: I'm wearing a black velvet corset with a gray pleated skirt, tall leather boots, a silver necklace and an oversized blazer..."></textarea>
 
-        <button id="ui-btn" class="btn" onclick="analizarTexto()">🔮 Invoke Oracle</button>
+        <button id="ui-btn" class="btn" onclick="analizarTexto()">🔮 Generate Analysis</button>
         
-        <div id="loading" class="analyzing">✨ Deciphering the secrets of your style...</div>
+        <div id="loading" class="analyzing">✨ Analyzing your style...</div>
 
         <div id="resultCard" class="result-card">
             <div id="analysisContent"></div>
@@ -451,6 +451,10 @@
     </div>
 
     <script>
+        // ============================================================================
+        // DATABASE DICTIONARIES
+        // ============================================================================
+
         const garments = {
             'blazer': 8, 'jacket': 8, 'leather jacket': 10, 'shirt': 7,
             'white shirt': 8, 'flannel shirt': 10, 'fitted shirt': 10,
@@ -783,28 +787,100 @@
             }
         };
 
+        // ============================================================================
+        // MAKEUP COMPONENTS DATABASE
+        // ============================================================================
+
+        const makeupComponents = {
+            eyeShadows: {
+                neutral: ["Beige mate", "Taupe", "Champagne", "Marrón claro", "Chocolate"],
+                cool: ["Gris humo", "Gris grafito", "Plata", "Malva", "Lila", "Borgoña", "Azul marino"],
+                warm: ["Durazno", "Coral", "Cobre", "Bronce", "Oro", "Terracota", "Canela"],
+                fantasy: ["Fucsia", "Turquesa", "Esmeralda", "Morado eléctrico", "Holográfico"]
+            },
+            eyeliners: {
+                classic: ["Cat Eye", "Kitten Eye", "Delineado clásico"],
+                graphic: ["Graphic Liner", "Doble delineado", "Bat Wing"],
+                soft: ["Smudged liner", "Delineado difuminado", "Fox Eye"],
+                editorial: ["Delineado flotante", "Delineado sirena", "Doe Eye"]
+            },
+            lashes: {
+                natural: ["Naturales", "Wispy", "Brown Lashes"],
+                dramatic: ["Cat Eye", "Doll Eye", "Volume", "Mega Volume"],
+                fantasy: ["Anime", "Spiky", "Half Lashes"]
+            },
+            brows: {
+                natural: ["Naturales", "Peinadas hacia arriba"],
+                defined: ["Definidas", "Soft Arch", "Rectas"],
+                bold: ["High Arch", "Laminadas", "Gruesas naturales"]
+            },
+            blush: {
+                cool: ["Malva", "Rosa frío", "Ciruela"],
+                warm: ["Durazno", "Coral", "Terracota"],
+                neutral: ["Rosa bebé", "Nude", "Marrón rosado"],
+                none: ["Sin rubor"]
+            },
+            lips: {
+                nude: ["Nude beige", "Nude rosado", "Nude marrón"],
+                light: ["Rosa palo", "Rosa bebé", "Gloss transparente"],
+                berry: ["Malva", "Ciruela", "Vino", "Borgoña"],
+                bold: ["Rojo clásico", "Rojo cereza", "Negro"],
+                glossy: ["Gloss rosa", "Gloss dorado", "Lip Oil"]
+            },
+            lipFinish: {
+                matte: ["Mate", "Soft Matte"],
+                satin: ["Satinado", "Cremoso"],
+                glossy: ["Gloss", "Vinilo", "Blurred"]
+            },
+            foundation: {
+                natural: ["Skin Tint", "Base ligera"],
+                balanced: ["Base media", "Natural Finish"],
+                full: ["Alta cobertura", "Full Coverage"],
+                glow: ["Glass Skin", "Glow"],
+                matte: ["Soft Matte", "Velvet Finish"]
+            },
+            highlighter: {
+                subtle: ["Champagne", "Perlado", "Marfil"],
+                intense: ["Dorado", "Oro rosa", "Plata"],
+                editorial: ["Glow intenso", "Espejo"]
+            },
+            nails: {
+                neutral: ["Nude", "Milky White", "Beige"],
+                classic: ["Negro brillante", "Rojo cereza", "French"],
+                editorial: ["Cromadas", "Doradas", "Plateadas"]
+            },
+            hairstyle: {
+                polished: ["Lacio pulido", "Bob pulido", "Ondas glam"],
+                soft: ["Ondas suaves", "Rizos definidos"],
+                romantic: ["Rodete bajo", "Semi recogido", "Trenzas"],
+                edge: ["Wet Look", "Volumen", "Moño despeinado"]
+            }
+        };
+
+        // ============================================================================
+        // LANGUAGES & NARRATIVES
+        // ============================================================================
+
         let currentLang = 'en';
 
         const texts = {
             es: {
-                detectedGarments: "Prendas Detectadas",
-                styleDetection: "Detección de Estilos",
-                visualAnalysis: "Análisis Visual",
+                detectedGarments: "👗 Prendas Detectadas",
+                styleDetection: "✨ Detección de Estilos",
+                visualAnalysis: "💫 Análisis Visual",
                 narration: "📖 La Historia de Tu Look",
                 makeup: "💄 Maquillaje Recomendado",
-                toAvoid: "⚠️ Qué Evitar",
-                finalVerdict: "✨ Veredicto Final",
+                finalVerdict: "🦇 Veredicto de NIX",
                 finalScore: "Índice de Armonía Visual",
                 alert: "Por favor, describí tu outfit para continuar..."
             },
             en: {
-                detectedGarments: "Detected Garments",
-                styleDetection: "Style Detection",
-                visualAnalysis: "Visual Analysis",
+                detectedGarments: "👗 Detected Garments",
+                styleDetection: "✨ Style Detection",
+                visualAnalysis: "💫 Visual Analysis",
                 narration: "📖 Your Look's Story",
                 makeup: "💄 Recommended Makeup",
-                toAvoid: "⚠️ What to Avoid",
-                finalVerdict: "✨ Final Verdict",
+                finalVerdict: "🦇 NIX Verdict",
                 finalScore: "Visual Harmony Index",
                 alert: "Please describe your outfit to continue..."
             }
@@ -812,26 +888,26 @@
 
         const narratives = {
             es: {
-                'corporate goth': 'La estructura del blazer establece una presencia fuerte desde el primer vistazo. Las capas, las texturas y la combinación de tonos profundos construyen una estética sobria con un dramatismo elegante. El resultado es un look que transmite autoridad, misterio y refinamiento sin perder equilibrio visual.',
-                'dark academia': 'Una composición académica y literaria. Los colores tierra, los materiales tejidos y la estructura clásica evocan bibliotecas y espacios intelectuales. Cada elemento cuenta una historia de pensamiento y estilo clásico contemporáneo.',
-                'old money': 'El lujo invisible susurra en cada detalle. La neutralidad de la paleta, la discreción de los accesorios y la ausencia de logos hablan de una elegancia que no necesita gritar.',
-                'coquette': 'La suavidad impregna cada rincón. Las texturas delicadas, los colores pastel y los accesorios románticos tejen una narrativa de ternura y feminidad.',
-                'gothic': 'El dramatismo fluye en cada línea. Negro profundo, texturas lujuriosas y accesorios metálicos crean una atmósfera de misterio elegante.',
-                'minimalist': 'La pureza visual domina. Cada elemento se justifica por su necesidad. La ausencia es tan poderosa como la presencia.',
-                'boho': 'La libertad tejida en telas naturales. Los materiales artesanales y las texturas libres construyen un look que respira libremente.',
-                'streetwear': 'La contemporaneidad urbana hecha prenda. La comodidad se encuentra con la actitud en un look relevante.',
+                'corporate goth': 'La estructura del blazer establece una presencia fuerte. Las capas, las texturas y la combinación de tonos profundos construyen una estética sobria con dramatismo elegante. Autoridad, misterio y refinamiento.',
+                'dark academia': 'Composición académica y literaria. Los colores tierra, materiales tejidos y estructura clásica evocan espacios intelectuales. Pensamiento y estilo clásico contemporáneo.',
+                'old money': 'El lujo invisible susurra en cada detalle. Neutralidad, discreción y ausencia de logos: elegancia que no necesita gritar.',
+                'coquette': 'La suavidad impregna cada rincón. Texturas delicadas, colores pastel y accesorios románticos tejen ternura y feminidad.',
+                'gothic': 'El dramatismo fluye en cada línea. Negro profundo, texturas lujuriosas y accesorios metálicos crean misterio elegante.',
+                'minimalist': 'La pureza visual domina. Cada elemento justificado por necesidad. La ausencia es tan poderosa como la presencia.',
+                'boho': 'Libertad tejida en telas naturales. Materiales artesanales y texturas libres construyen un look que respira libremente.',
+                'streetwear': 'Contemporaneidad urbana hecha prenda. Comodidad y actitud en un look relevante.',
                 'romantic': 'La delicadeza es la estrella. Encajes, texturas suaves y tonos románticos crean ternura lírica.',
-                'cottagecore': 'Un susurro de campo en la ciudad. Las flores y los materiales naturales construyen un mundo de ensueño rural.',
+                'cottagecore': 'Un susurro de campo en la ciudad. Flores y materiales naturales construyen un mundo de ensueño rural.',
                 'y2k': 'Nostalgia digital en toda su gloria. Baby tees y accesorios brillantes celebran los 2000.',
-                'acubi': 'Minimalismo urbano con actitud. Los cargos y la paleta neutral construyen una silueta relajada pero intencional.',
+                'acubi': 'Minimalismo urbano con actitud. Cargos y paleta neutral crean una silueta relajada pero intencional.',
                 'gyaru': 'La extravagancia radiante. Animal prints y plataformas crean un look que demanda atención.',
                 'casual': 'Simplicidad deliberada. Jean, zapatillas y prendas cómodas tejen una estética accesible.',
-                'grunge': 'La rebelión hecha look. Camisetas rotas y jean gastado crean una atmósfera sofisticada.',
-                'clean girl': 'Lujo silencioso en estado puro. Blanco y beige crean una estética de pulcritud aspiracional.',
+                'grunge': 'La rebelión hecha look. Camisetas rotas y jean gastado crean sofisticación anti-establishment.',
+                'clean girl': 'Lujo silencioso. Blanco y beige crean una estética de pulcritud aspiracional.',
                 'balletcore': 'Gracia en movimiento. Bailarinas y tutú construyen una estética de delicadeza estructurada.',
                 'office siren': 'Poder femenino refinado. Falda lápiz y lentes crean un look de autoridad sedosa.',
                 'fairycore': 'Magia envuelta en gasa. Flores y texturas etéreas crean un look de fantasía accesible.',
-                'fairy grunge': 'La colisión de dos mundos. Encaje oscuro y combat boots crean contraste cautivador.',
+                'fairy grunge': 'Colisión de dos mundos. Encaje oscuro y combat boots crean contraste cautivador.',
                 'k-pop': 'Impacto visual multi-estratificado. Crop tops y accesorios llamativos crean un look stage-ready.',
                 'douyin': 'Feminidad asiática celestial. Moños y mary jane crean dulzura concentrada.',
                 'emo': 'Angst romántico en forma visual. Skinny jeans y cinturones con tachas crean autoexpresión oscura.',
@@ -848,9 +924,9 @@
                 'quiet luxury': 'Lujo tan discreto que grita. Cachemira y camel crean un look de sofisticación pura.'
             },
             en: {
-                'corporate goth': 'Strong presence from first glance. Layers and deep tones build sober aesthetic with elegant drama. Authority, mystery, and refinement without losing visual balance.',
-                'dark academia': 'Academic and literary composition. Earth tones and classical structure evoke intellectual spaces. Each element tells a story of thought and classic contemporary style.',
-                'old money': 'Invisible luxury whispers in every detail. Neutral palette and discretion speak of elegance that doesn\'t need to shout. Quiet confidence.',
+                'corporate goth': 'Strong presence from first glance. Layers and deep tones build sober aesthetic with elegant drama. Authority, mystery, and refinement.',
+                'dark academia': 'Academic and literary composition. Earth tones and classical structure evoke intellectual spaces. Thought and contemporary classic style.',
+                'old money': 'Invisible luxury whispers in every detail. Neutrality, discretion, no logos: elegance that doesn\'t need to shout.',
                 'coquette': 'Softness permeates every corner. Delicate textures and romantic accessories weave tenderness and femininity.',
                 'gothic': 'Drama flows through every line. Deep black and luxurious textures create elegant mystery.',
                 'minimalist': 'Visual purity dominates. Each element justified by necessity. Absence is as powerful as presence.',
@@ -863,7 +939,7 @@
                 'gyaru': 'Radiant extravagance. Animal prints and platforms create a look demanding attention.',
                 'casual': 'Deliberate simplicity. Jeans and comfortable clothes weave accessibility.',
                 'grunge': 'Rebellion made look. Torn tees and worn denim create sophisticated anti-establishment.',
-                'clean girl': 'Pure quiet luxury. White and beige create aspirational cleanliness aesthetic.',
+                'clean girl': 'Quiet luxury. White and beige create aspirational cleanliness aesthetic.',
                 'balletcore': 'Grace in motion. Ballet flats and tutus build structured delicacy.',
                 'office siren': 'Refined feminine power. Pencil skirt and glasses create silky authority look.',
                 'fairycore': 'Magic wrapped in gauze. Flowers and ethereal textures create accessible fantasy.',
@@ -884,6 +960,10 @@
                 'quiet luxury': 'Luxury so quiet it screams. Cashmere and camel create pure sophistication.'
             }
         };
+
+        // ============================================================================
+        // PARSING & DETECTION FUNCTIONS
+        // ============================================================================
 
         function parseOutfitAdvanced(text) {
             text = text.toLowerCase();
@@ -981,6 +1061,211 @@
             return breakdown.slice(0, 5);
         }
 
+        // ============================================================================
+        // MAKEUP GENERATION ENGINE (RULES-BASED)
+        // ============================================================================
+
+        function analyzeOutfitAttributes(text) {
+            text = text.toLowerCase();
+            let attributes = {
+                contrast: 50,
+                temperature: 50,
+                formality: 50,
+                romance: 50,
+                drama: 50,
+                luminosity: 50,
+                minimalism: 50,
+                sensuality: 50,
+                sophistication: 50,
+                edginess: 50
+            };
+
+            // Material-based adjustments
+            if (text.includes('leather')) { attributes.drama += 15; attributes.edginess += 10; attributes.contrast += 5; }
+            if (text.includes('satin')) { attributes.luminosity += 15; attributes.sophistication += 10; }
+            if (text.includes('lace')) { attributes.romance += 15; }
+            if (text.includes('velvet')) { attributes.drama += 10; attributes.sophistication += 5; attributes.luminosity -= 5; }
+            if (text.includes('silk')) { attributes.sophistication += 10; attributes.luminosity += 5; }
+            if (text.includes('latex') || text.includes('vinyl')) { attributes.drama += 20; attributes.edginess += 15; }
+
+            // Color-based adjustments
+            if (text.includes('black')) { attributes.contrast += 15; attributes.drama += 10; }
+            if (text.includes('white')) { attributes.luminosity += 15; attributes.minimalism += 5; }
+            if (text.includes('burgundy') || text.includes('maroon')) { attributes.sophistication += 10; }
+            if (text.includes('gold')) { attributes.temperature += 15; attributes.luminosity += 10; }
+            if (text.includes('silver')) { attributes.temperature -= 15; attributes.contrast += 5; }
+            if (text.includes('pink')) { attributes.romance += 15; }
+            if (text.includes('neon')) { attributes.drama += 20; attributes.edginess += 15; }
+
+            // Garment-based adjustments
+            if (text.includes('blazer')) { attributes.formality += 20; attributes.sophistication += 15; }
+            if (text.includes('corset')) { attributes.sensuality += 20; attributes.drama += 15; }
+            if (text.includes('dress')) { attributes.formality += 10; }
+            if (text.includes('oversized')) { attributes.minimalism += 10; attributes.drama -= 5; }
+
+            // Concept-based adjustments
+            if (text.includes('gothic')) { attributes.drama += 25; attributes.contrast += 20; attributes.edginess += 15; }
+            if (text.includes('romantic')) { attributes.romance += 25; attributes.luminosity += 10; }
+            if (text.includes('elegant')) { attributes.sophistication += 20; attributes.formality += 15; }
+            if (text.includes('luxury')) { attributes.sophistication += 20; attributes.luminosity += 10; }
+            if (text.includes('minimal')) { attributes.minimalism += 20; }
+
+            // Normalize
+            Object.keys(attributes).forEach(key => {
+                attributes[key] = Math.max(0, Math.min(100, attributes[key]));
+            });
+
+            return attributes;
+        }
+
+        function generateMakeupProfile(attributes, outfit) {
+            const outfit_lower = outfit.toLowerCase();
+
+            return {
+                eyeShadow: selectEyeShadow(attributes, outfit_lower),
+                eyeliner: selectEyeliner(attributes, outfit_lower),
+                lashes: selectLashes(attributes, outfit_lower),
+                brows: selectBrows(attributes, outfit_lower),
+                blush: selectBlush(attributes, outfit_lower),
+                lips: selectLips(attributes, outfit_lower),
+                lipFinish: selectLipFinish(attributes, outfit_lower),
+                foundation: selectFoundation(attributes, outfit_lower),
+                highlighter: selectHighlighter(attributes, outfit_lower),
+                nails: selectNails(attributes, outfit_lower),
+                hairstyle: selectHairstyle(attributes, outfit_lower),
+                intensity: calculateIntensity(attributes)
+            };
+        }
+
+        function selectEyeShadow(attrs, outfit) {
+            if (attrs.temperature > 65) {
+                return { choice: makeupComponents.eyeShadows.warm[Math.floor(Math.random() * makeupComponents.eyeShadows.warm.length)], rule: "Warm outfit → warm shadows" };
+            } else if (attrs.temperature < 35) {
+                return { choice: makeupComponents.eyeShadows.cool[Math.floor(Math.random() * makeupComponents.eyeShadows.cool.length)], rule: "Cool outfit → cool shadows" };
+            } else if (attrs.drama > 70) {
+                return { choice: makeupComponents.eyeShadows.fantasy[Math.floor(Math.random() * makeupComponents.eyeShadows.fantasy.length)], rule: "High drama → fantasy colors" };
+            }
+            return { choice: makeupComponents.eyeShadows.neutral[Math.floor(Math.random() * makeupComponents.eyeShadows.neutral.length)], rule: "Neutral → neutral shadows" };
+        }
+
+        function selectEyeliner(attrs, outfit) {
+            if (attrs.edginess > 70) {
+                return { choice: makeupComponents.eyeliners.graphic[Math.floor(Math.random() * makeupComponents.eyeliners.graphic.length)], rule: "High edginess → graphic liner" };
+            } else if (attrs.romance > 70) {
+                return { choice: makeupComponents.eyeliners.classic[1], rule: "Romantic → kitten eye" };
+            } else if (attrs.sophistication > 75) {
+                return { choice: makeupComponents.eyeliners.classic[0], rule: "Sophisticated → cat eye" };
+            }
+            return { choice: makeupComponents.eyeliners.soft[Math.floor(Math.random() * makeupComponents.eyeliners.soft.length)], rule: "Balanced → soft liner" };
+        }
+
+        function selectLashes(attrs, outfit) {
+            if (attrs.drama > 75) {
+                return { choice: makeupComponents.lashes.dramatic[Math.floor(Math.random() * makeupComponents.lashes.dramatic.length)], rule: "High drama → dramatic lashes" };
+            } else if (attrs.minimalism > 70) {
+                return { choice: makeupComponents.lashes.natural[0], rule: "Minimalist → natural lashes" };
+            }
+            return { choice: makeupComponents.lashes.natural[Math.floor(Math.random() * makeupComponents.lashes.natural.length)], rule: "Balanced → natural-looking lashes" };
+        }
+
+        function selectBrows(attrs, outfit) {
+            if (attrs.formality > 75) {
+                return { choice: makeupComponents.brows.defined[Math.floor(Math.random() * makeupComponents.brows.defined.length)], rule: "High formality → defined brows" };
+            } else if (attrs.minimalism > 70) {
+                return { choice: makeupComponents.brows.natural[0], rule: "Minimalist → natural brows" };
+            }
+            return { choice: makeupComponents.brows.defined[Math.floor(Math.random() * makeupComponents.brows.defined.length)], rule: "Balanced → defined brows" };
+        }
+
+        function selectBlush(attrs, outfit) {
+            if (attrs.romance > 70) {
+                return { choice: makeupComponents.blush.cool[Math.floor(Math.random() * makeupComponents.blush.cool.length)], rule: "Romantic → rosy blush" };
+            } else if (attrs.temperature > 65) {
+                return { choice: makeupComponents.blush.warm[Math.floor(Math.random() * makeupComponents.blush.warm.length)], rule: "Warm palette → warm blush" };
+            } else if (attrs.minimalism > 70) {
+                return { choice: makeupComponents.blush.none[0], rule: "Minimalist → minimal blush" };
+            }
+            return { choice: makeupComponents.blush.neutral[Math.floor(Math.random() * makeupComponents.blush.neutral.length)], rule: "Balanced → neutral blush" };
+        }
+
+        function selectLips(attrs, outfit) {
+            if (outfit.includes('leather')) {
+                return { choice: makeupComponents.lips.berry[Math.floor(Math.random() * makeupComponents.lips.berry.length)], rule: "Leather outfit → deep berry/wine lips" };
+            } else if (outfit.includes('corset')) {
+                return { choice: makeupComponents.lips.bold[Math.floor(Math.random() * makeupComponents.lips.bold.length)], rule: "Corset → bold lip as protagonist" };
+            } else if (attrs.formality > 80) {
+                return { choice: makeupComponents.lips.nude[0], rule: "Formal → nude lip" };
+            } else if (attrs.romance > 75) {
+                return { choice: makeupComponents.lips.light[Math.floor(Math.random() * makeupComponents.lips.light.length)], rule: "Romantic → soft pink lips" };
+            }
+            return { choice: makeupComponents.lips.nude[Math.floor(Math.random() * makeupComponents.lips.nude.length)], rule: "Balanced → nude lip" };
+        }
+
+        function selectLipFinish(attrs, outfit) {
+            if (outfit.includes('satin')) {
+                return { choice: makeupComponents.lipFinish.satin[0], rule: "Satin outfit → satin lip finish" };
+            } else if (outfit.includes('latex') || outfit.includes('vinyl')) {
+                return { choice: makeupComponents.lipFinish.glossy[1], rule: "Latex/vinyl outfit → vinyl lip finish" };
+            } else if (attrs.sophistication > 75) {
+                return { choice: makeupComponents.lipFinish.satin[0], rule: "Sophisticated → satin lip finish" };
+            }
+            return { choice: makeupComponents.lipFinish.matte[0], rule: "Balanced → matte lip finish" };
+        }
+
+        function selectFoundation(attrs, outfit) {
+            if (outfit.includes('satin')) {
+                return { choice: makeupComponents.foundation.glow[0], rule: "Satin outfit → glowing finish" };
+            } else if (attrs.luminosity > 75) {
+                return { choice: makeupComponents.foundation.glow[0], rule: "High luminosity → glowing base" };
+            } else if (attrs.minimalism > 75) {
+                return { choice: makeupComponents.foundation.natural[0], rule: "Minimalist → natural finish" };
+            }
+            return { choice: makeupComponents.foundation.balanced[Math.floor(Math.random() * makeupComponents.foundation.balanced.length)], rule: "Balanced → medium coverage" };
+        }
+
+        function selectHighlighter(attrs, outfit) {
+            if (outfit.includes('silver')) {
+                return { choice: makeupComponents.highlighter.intense[2], rule: "Silver outfit → silver highlighter" };
+            } else if (outfit.includes('gold')) {
+                return { choice: makeupComponents.highlighter.intense[0], rule: "Gold outfit → gold/champagne highlighter" };
+            } else if (attrs.luminosity > 75) {
+                return { choice: makeupComponents.highlighter.intense[Math.floor(Math.random() * makeupComponents.highlighter.intense.length)], rule: "High luminosity → intense highlighter" };
+            } else if (attrs.minimalism > 75) {
+                return { choice: makeupComponents.highlighter.subtle[0], rule: "Minimalist → subtle highlighter" };
+            }
+            return { choice: makeupComponents.highlighter.subtle[Math.floor(Math.random() * makeupComponents.highlighter.subtle.length)], rule: "Balanced → subtle highlighting" };
+        }
+
+        function selectNails(attrs, outfit) {
+            if (outfit.includes('black')) {
+                return { choice: makeupComponents.nails.classic[0], rule: "Black outfit → black nails" };
+            } else if (outfit.includes('camel')) {
+                return { choice: makeupComponents.nails.neutral[0], rule: "Camel outfit → nude nails" };
+            } else if (attrs.minimalism > 75) {
+                return { choice: makeupComponents.nails.neutral[1], rule: "Minimalist → milky white nails" };
+            }
+            return { choice: makeupComponents.nails.neutral[Math.floor(Math.random() * makeupComponents.nails.neutral.length)], rule: "Balanced → neutral nails" };
+        }
+
+        function selectHairstyle(attrs, outfit) {
+            if (attrs.formality > 80) {
+                return { choice: makeupComponents.hairstyle.polished[0], rule: "Formal → polished hairstyle" };
+            } else if (attrs.romance > 75) {
+                return { choice: makeupComponents.hairstyle.romantic[Math.floor(Math.random() * makeupComponents.hairstyle.romantic.length)], rule: "Romantic → soft romantic hairstyle" };
+            } else if (attrs.edginess > 70) {
+                return { choice: makeupComponents.hairstyle.edge[Math.floor(Math.random() * makeupComponents.hairstyle.edge.length)], rule: "Edgy → statement hairstyle" };
+            }
+            return { choice: makeupComponents.hairstyle.soft[Math.floor(Math.random() * makeupComponents.hairstyle.soft.length)], rule: "Balanced → soft waves" };
+        }
+
+        function calculateIntensity(attrs) {
+            return Math.round((attrs.drama + attrs.contrast + attrs.sophistication) / 3);
+        }
+
+        // ============================================================================
+        // UI FUNCTIONS
+        // ============================================================================
+
         function setLang(lang) {
             currentLang = lang;
             document.getElementById('lang-es').classList.toggle('active', lang === 'es');
@@ -1006,6 +1291,8 @@
             setTimeout(() => {
                 const detected = parseOutfitAdvanced(input);
                 const styles = detectStylesAdvanced(detected);
+                const attributes = analyzeOutfitAttributes(input);
+                const makeup = generateMakeupProfile(attributes, input);
 
                 const breakdowns = {};
                 styles.forEach(s => {
@@ -1013,10 +1300,12 @@
                 });
 
                 renderResults({
-                    ...detected,
+                    detected,
                     styles,
                     breakdowns,
-                    narratives
+                    makeup,
+                    narratives,
+                    attributes
                 });
 
                 loading.style.display = 'none';
@@ -1029,14 +1318,16 @@
             const t = texts[currentLang];
             let html = '';
 
-            const allDetected = [...data.garments, ...data.shoes, ...data.accessories, ...data.materials, ...data.colors, ...data.patterns, ...data.concepts];
+            const allDetected = [...data.detected.garments, ...data.detected.shoes, ...data.detected.accessories, ...data.detected.materials, ...data.detected.colors, ...data.detected.patterns, ...data.detected.concepts];
 
-            html += `<div class="section-title">👗 ${t.detectedGarments}</div>`;
+            // Detected Garments
+            html += `<div class="section-title">${t.detectedGarments}</div>`;
             html += `<div>`;
             allDetected.forEach(g => html += `<span class="tag">${g.toUpperCase()}</span>`);
             html += `</div>`;
 
-            html += `<div class="section-title">✨ ${t.styleDetection}</div>`;
+            // Style Detection
+            html += `<div class="section-title">${t.styleDetection}</div>`;
             data.styles.forEach(s => {
                 const breakdown = data.breakdowns[s.style] || [];
                 html += `<div class="style-score-detailed">`;
@@ -1055,38 +1346,74 @@
                 html += `</div>`;
             });
 
-            html += `<div class="section-title">💫 ${t.visualAnalysis}</div>`;
+            // Visual Analysis
+            html += `<div class="section-title">${t.visualAnalysis}</div>`;
             html += `<div class="analysis-block">`;
-            html += `<strong>Garments detected:</strong> ${data.garments.length}<br>`;
-            html += `<strong>Colors:</strong> ${data.colors.length}<br>`;
-            html += `<strong>Materials:</strong> ${data.materials.length}<br>`;
+            html += `<strong>Garments detected:</strong> ${data.detected.garments.length}<br>`;
+            html += `<strong>Colors:</strong> ${data.detected.colors.length}<br>`;
+            html += `<strong>Materials:</strong> ${data.detected.materials.length}<br>`;
             html += `<strong>Overall palette:</strong> ${data.styles[0]?.style || 'Unique'}<br>`;
             html += `</div>`;
 
-            const narrativeText = narratives[currentLang][data.styles[0]?.style] || 'Your look presents a unique visual identity.';
+            // Your Look's Story
+            const narrativeText = data.narratives[currentLang][data.styles[0]?.style] || 'Your look presents a unique visual identity.';
             html += `<div class="section-title">${t.narration}</div>`;
             html += `<div class="narrative-box">${narrativeText}</div>`;
 
+            // Recommended Makeup
             html += `<div class="section-title">${t.makeup}</div>`;
             html += `<div class="makeup-section">`;
-            html += `<div class="makeup-item">`;
-            html += `<div class="makeup-category">💄 General</div>`;
-            html += `<div class="makeup-content">Recommended makeup complements your detected aesthetic without competing with your outfit's main elements.</div>`;
-            html += `<div class="makeup-reason">💡 Total visual balance</div>`;
-            html += `</div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">💋 Lips</div>
+                <div class="makeup-content">${data.makeup.lips.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">👁️ Eye Shadow</div>
+                <div class="makeup-content">${data.makeup.eyeShadow.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">🖊️ Eyeliner</div>
+                <div class="makeup-content">${data.makeup.eyeliner.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">🪶 Lashes</div>
+                <div class="makeup-content">${data.makeup.lashes.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">😚 Blush</div>
+                <div class="makeup-content">${data.makeup.blush.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">🪞 Foundation</div>
+                <div class="makeup-content">${data.makeup.foundation.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">✨ Highlighter</div>
+                <div class="makeup-content">${data.makeup.highlighter.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">💅 Nails</div>
+                <div class="makeup-content">${data.makeup.nails.choice}</div>
+            </div>`;
+            html += `<div class="makeup-item">
+                <div class="makeup-category">💇 Hairstyle</div>
+                <div class="makeup-content">${data.makeup.hairstyle.choice}</div>
+            </div>`;
             html += `</div>`;
 
+            // Final Verdict
             html += `<div class="section-title">${t.finalVerdict}</div>`;
             html += `<div class="verdict-box">`;
             html += `Your look communicates <strong>${data.styles[0]?.style || 'a unique aesthetic'}</strong> with high levels of sophistication and visual coherence.`;
             html += `</div>`;
 
+            // Harmony Index
             html += `<div class="final-score-box">`;
             html += `<div class="final-score-title">${t.finalScore}</div>`;
             
             const metrics = [
                 { label: 'Coherence', value: data.styles[0]?.percentage || 75 },
-                { label: 'Visual Balance', value: Math.min(100, (data.garments.length + data.colors.length) * 10) },
+                { label: 'Visual Balance', value: Math.min(100, (data.detected.garments.length + data.detected.colors.length) * 10) },
                 { label: 'Sophistication', value: 85 },
                 { label: 'Visual Impact', value: 88 }
             ];
